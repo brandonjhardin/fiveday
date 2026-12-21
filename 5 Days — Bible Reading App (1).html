@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>5 Days — Five Day Bible Reading</title>
+  <meta name="description" content="5 Days — Five Day Bible Reading Program tracker with smart Bible links, Reader's Companion, P.A.T.H. Journal, 52-week progress register, and offline catch-up planner." />
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FBF8F3" id="theme-color-meta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="5 Days" />
+
+  <!-- Instant Theme Boot Script (Prevents Dark-Mode Flash) -->
+  <script>
+    (function () {
+      var pref = "auto";
+      try {
+        var raw = localStorage.getItem("five_days_app_v2") || localStorage.getItem("five_days_app_v1");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && parsed.settings.theme) {
+            pref = parsed.settings.theme;
+          }
+        }
+      } catch (e) {}
+      var isDark = false;
+      try {
+        isDark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      } catch (e) {
+        isDark = pref === "dark";
+      }
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", isDark ? "#171310" : "#FBF8F3");
+    })();
+  </script>
+
+  <!-- Baked-in Geometric SVG Logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%236E472B'/%3E%3Cpath d='M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z' fill='%23FBF8F3'/%3E%3Cpath d='M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z' fill='%23F3EDE3'/%3E%3Cpath d='M332 108h42v122l-21-18-21 18V108z' fill='%234F6352'/%3E%3Ctext x='176' y='296' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='168' fill='%236E472B'%3E5%3C/text%3E%3Crect x='288' y='262' width='92' height='14' rx='7' fill='%23A66A2C' fill-opacity='0.75'/%3E%3Crect x='288' y='296' width='72' height='14' rx='7' fill='%236E472B' fill-opacity='0.45'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%236E472B'/%3E%3Cpath d='M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z' fill='%23FBF8F3'/%3E%3Cpath d='M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z' fill='%23F3EDE3'/%3E%3Cpath d='M332 108h42v122l-21-18-21 18V108z' fill='%234F6352'/%3E%3Ctext x='176' y='296' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='168' fill='%236E472B'%3E5%3C/text%3E%3Crect x='288' y='262' width='92' height='14' rx='7' fill='%23A66A2C' fill-opacity='0.75'/%3E%3Crect x='288' y='296' width='72' height='14' rx='7' fill='%236E472B' fill-opacity='0.45'/%3E%3C/svg%3E" />
+
+  <!-- Passive Google Fonts (Never Blocks Boot) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       MATERIAL DESIGN 3 — REFINED BOOKBINDING & PARCHMENT TOKENS
+       ========================================================================= */
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-container: #F3EDE3;
+      --surface-container-high: #EAE2D5;
+      --text: #261C15;
+      --text-muted: #6A5B50;
+      --primary: #6E472B;
+      --on-primary: #FFFFFF;
+      --primary-container: #F3E3D5;
+      --on-primary-container: #331D0E;
+      --tertiary: #4F6352;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #E2ECE4;
+      --on-tertiary-container: #182B1B;
+      --accent: #A66A2C;
+      --accent-container: #FBF0E2;
+      --on-accent-container: #57330B;
+      --outline: rgba(106, 91, 80, 0.22);
+      --outline-strong: rgba(106, 91, 80, 0.42);
+      --shadow-sm: 0 1px 3px rgba(38, 28, 21, 0.06), 0 1px 2px rgba(38, 28, 21, 0.04);
+      --shadow-md: 0 8px 24px rgba(38, 28, 21, 0.11);
+      --nav-bg: rgba(251, 248, 243, 0.94);
+      --radius-card: 24px;
+      --radius-pill: 9999px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171310;
+      --surface: #211B17;
+      --surface-container: #2B241E;
+      --surface-container-high: #352D26;
+      --text: #EFE7DC;
+      --text-muted: #B6A89C;
+      --primary: #D9A97C;
+      --on-primary: #341D0B;
+      --primary-container: #4E331F;
+      --on-primary-container: #FBE6D2;
+      --tertiary: #A8C2AC;
+      --on-tertiary: #162B19;
+      --tertiary-container: #263A29;
+      --on-tertiary-container: #D3E9D6;
+      --accent: #E2AD6E;
+      --accent-container: #3D2B17;
+      --on-accent-container: #FADBB5;
+      --outline: rgba(182, 168, 156, 0.20);
+      --outline-strong: rgba(182, 168, 156, 0.40);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.48);
+      --nav-bg: rgba(23, 19, 16, 0.94);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100%;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-scripture { font-family: var(--font-serif); letter-spacing: -0.01em; }
+
+    /* Responsive App Layout */
+    .app-layout { display: flex; min-height: 100vh; }
+    .nav-rail { display: none; }
+
+    @media (min-width: 860px) {
+      .nav-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 88px;
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        background: var(--surface);
+        border-right: 1px solid var(--outline);
+        padding: 18px 8px;
+        z-index: 40;
+      }
+      .app-shell { margin-left: 88px !important; padding-bottom: 36px !important; }
+      .bottom-nav { display: none !important; }
+    }
+
+    .app-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 11px; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; box-shadow: var(--shadow-sm); }
+    .brand-title { font-size: 1.22rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-subtitle { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
+
+    .icon-btn {
+      width: 44px; height: 44px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover { background: var(--surface-container); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Guaranteed Main Viewport */
+    #appMain {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 16px 24px;
+      min-height: calc(100vh - 140px);
+      flex: 1;
+      width: 100%;
+    }
+
+    .tab-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* M3 Cards */
+    .m3-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      border: 1px solid var(--outline);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .m3-card-tonal {
+      background: var(--surface-container);
+      border-radius: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--outline);
+    }
+
+    /* M3 Buttons */
+    .m3-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease, background-color 0.18s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .m3-btn:active { transform: scale(0.97); }
+    .m3-btn-primary { background: var(--primary); color: var(--on-primary); }
+    .m3-btn-tertiary { background: var(--tertiary); color: var(--on-tertiary); }
+    .m3-btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
+    .m3-btn-outlined { background: transparent; color: var(--text); border: 1px solid var(--outline-strong); }
+    .m3-btn-sm { min-height: 40px; padding: 0 15px; font-size: 0.82rem; }
+    .m3-btn-full { width: 100%; }
+
+    /* Pills & Badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .status-ontrack { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .status-behind { background: var(--accent-container); color: var(--on-accent-container); }
+    .status-upcoming { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .milestone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-container);
+      color: var(--on-accent-container);
+      border: 1px solid rgba(166, 106, 44, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Plain-English Option Selector Cards */
+    .option-card-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) {
+      .option-card-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+    }
+    .option-card {
+      text-align: left;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.1s ease;
+    }
+    .option-card:active { transform: scale(0.99); }
+    .option-card.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-radio {
+      width: 19px; height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--outline-strong);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-card.active .option-radio { border-color: var(--primary); }
+    .option-card.active .option-radio::after {
+      content: '';
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .option-title { font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+    .option-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+    .option-card.active .option-desc { color: var(--on-primary-container); opacity: 0.85; }
+
+    /* Passage Row — Strict Separation between Checkbox (left) and Link (right) */
+    .passage-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .passage-item.checked {
+      background: var(--tertiary-container);
+      border-color: rgba(79, 99, 82, 0.30);
+    }
+    .passage-item.checked .passage-label { text-decoration: line-through; opacity: 0.78; }
+
+    .mini-check {
+      width: 28px; height: 28px;
+      border-radius: 9px;
+      border: 2px solid var(--outline-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: transparent;
+      padding: 0;
+    }
+    .mini-check:hover { border-color: var(--tertiary); }
+    .mini-check.checked { background: var(--tertiary); border-color: var(--tertiary); color: var(--on-tertiary); }
+
+    .passage-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--outline-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+      min-height: 38px;
+      transition: background-color 0.15s ease;
+    }
+    .passage-link-btn:hover { background: var(--primary-container); }
+
+    /* Segmented Control */
+    .segmented {
+      display: flex;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-strong);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .segmented button {
+      flex: 1;
+      min-height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      font-family: inherit;
+    }
+    .segmented button + button { border-left: 1px solid var(--outline); }
+    .segmented button.active { background: var(--primary-container); color: var(--on-primary-container); }
+
+    /* M3 Switch */
+    .m3-switch { position: relative; width: 52px; height: 32px; flex-shrink: 0; }
+    .m3-switch input { opacity: 0; width: 0; height: 0; }
+    .m3-switch-track {
+      position: absolute; inset: 0;
+      border-radius: 9999px;
+      background: var(--surface-container-high);
+      border: 2px solid var(--outline-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .m3-switch-track::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      left: 6px; top: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .m3-switch input:checked + .m3-switch-track { background: var(--primary); border-color: var(--primary); }
+    .m3-switch input:checked + .m3-switch-track::after {
+      width: 22px; height: 22px;
+      left: 24px; top: 3px;
+      background: var(--on-primary);
+    }
+
+    /* Form Inputs */
+    .m3-input, .m3-select, .m3-textarea {
+      width: 100%;
+      background: var(--surface-container);
+      color: var(--text);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .m3-input:focus, .m3-select:focus, .m3-textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .m3-textarea { min-height: 86px; resize: vertical; line-height: 1.5; }
+    .path-textarea { min-height: 58px; font-size: 0.88rem; }
+
+    /* 52-Week Progress Register Grid */
+    .register-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .register-cell {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease;
+    }
+    .register-cell:active { transform: scale(0.96); }
+    .register-cell.done {
+      background: var(--tertiary-container);
+      border-color: rgba(79, 99, 82, 0.35);
+      color: var(--on-tertiary-container);
+    }
+    .register-cell.partial { border-color: var(--primary); }
+    .register-bar { height: 4px; background: var(--outline); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+    .register-bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+    .register-cell.done .register-bar-fill { background: var(--tertiary); }
+
+    /* Companion Reading Typography */
+    .companion-prose {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .companion-prose p { margin: 0 0 10px; }
+    .companion-prose p:last-child { margin-bottom: 0; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--outline);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 70px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      width: 100%;
+    }
+    .nav-pill {
+      width: 52px; height: 30px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-tab.active { color: var(--text); }
+    .nav-tab.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
+
+    /* Snackbar */
+    .snackbar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.54);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 26px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--outline);
+    }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .progress-track { height: 8px; border-radius: 99px; background: var(--surface-container-high); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--tertiary); border-radius: 99px; transition: width 0.3s ease; }
+    .small-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--outline-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .sub-pill-row::-webkit-scrollbar { display: none; }
+    .sub-pill {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .sub-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       MATERIAL DESIGN 3 LAUNCH SPLASH SCREEN (HIDDEN BY DEFAULT)
+       ========================================================================= */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      color: var(--text);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+    #splashScreen.is-visible {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      cursor: pointer;
+    }
+    #splashScreen.is-fading {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      visibility: visible;
+      transition: opacity 0.3s ease;
+    }
+    #splashScreen * { pointer-events: none; }
+    .splash-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      animation: splashLogoEnter 0.55s cubic-bezier(0.05, 0.7, 0.1, 1) both;
+    }
+    .splash-logo-glow {
+      position: absolute;
+      width: 148px; height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(166, 106, 44, 0.28) 0%, rgba(166, 106, 44, 0) 70%);
+    }
+    [data-theme="dark"] .splash-logo-glow {
+      background: radial-gradient(circle, rgba(226, 173, 110, 0.28) 0%, rgba(226, 173, 110, 0) 70%);
+    }
+    .splash-logo-svg {
+      position: relative;
+      width: 96px; height: 96px;
+      border-radius: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .splash-title {
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 0;
+      animation: splashTextEnter 0.5s cubic-bezier(0.05, 0.7, 0.1, 1) 0.08s both;
+    }
+    .splash-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 6px;
+      animation: splashTextEnter 0.5s cubic-bezier(0.05, 0.7, 0.1, 1) 0.14s both;
+    }
+    .splash-progress-track {
+      width: 132px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin: 24px auto 22px;
+      position: relative;
+    }
+    .splash-progress-bar {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 48%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--primary), transparent);
+      animation: splashShimmer 1.1s ease-in-out infinite;
+    }
+    .splash-verse {
+      max-width: 320px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+      animation: splashTextEnter 0.55s cubic-bezier(0.05, 0.7, 0.1, 1) 0.2s both;
+    }
+    .splash-verse-ref {
+      display: block;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+    .splash-tap-hint {
+      position: absolute;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    @keyframes splashLogoEnter {
+      from { opacity: 0; transform: scale(0.86) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes splashTextEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashShimmer {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(230%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splashScreen, .splash-logo-wrap, .splash-title, .splash-subtitle, .splash-verse, .splash-progress-bar {
+        animation: none !important;
+        transition: opacity 0.08s linear !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Instant Theme-Aware Launch Splash Screen -->
+  <div id="splashScreen" role="status" aria-label="Loading 5 Days" tabindex="-1">
+    <div class="splash-logo-wrap">
+      <div class="splash-logo-glow"></div>
+      <svg class="splash-logo-svg" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="118" fill="#6E472B"/>
+        <path d="M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z" fill="#FBF8F3"/>
+        <path d="M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z" fill="#F3EDE3"/>
+        <path d="M332 108h42v122l-21-18-21 18V108z" fill="#4F6352"/>
+        <text x="176" y="296" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="168" fill="#6E472B">5</text>
+        <rect x="288" y="262" width="92" height="14" rx="7" fill="#A66A2C" fill-opacity="0.75"/>
+        <rect x="288" y="296" width="72" height="14" rx="7" fill="#6E472B" fill-opacity="0.45"/>
+      </svg>
+    </div>
+    <h1 class="splash-title">5 Days</h1>
+    <div class="splash-subtitle">Five Day Bible Reading</div>
+    <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>
+    <p class="splash-verse">
+      &ldquo;Your word is a lamp for my feet and a light on my path.&rdquo;
+      <span class="splash-verse-ref">Psalm 119:105</span>
+    </p>
+    <div class="splash-tap-hint">Tap anywhere to continue</div>
+  </div>
+
+  <!-- Self-Contained Splash Screen Controller (Independent of Main App Script) -->
+  <script>
+    (function () {
+      var splashEl = document.getElementById("splashScreen");
+      if (!splashEl) return;
+
+      var autoTimer = null;
+      var fadeTimer = null;
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function getTodayLocal() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function isSplashEnabled() {
+        try {
+          var raw = safeGet("five_days_app_v2") || safeGet("five_days_app_v1");
+          if (!raw) return true;
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && typeof parsed.settings.splashEnabled === "boolean") {
+            return parsed.settings.splashEnabled;
+          }
+        } catch (e) {}
+        return true;
+      }
+
+      function dismissSplash(e) {
+        if (e) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          if (typeof e.stopPropagation === "function") e.stopPropagation();
+        }
+        clearTimeout(autoTimer);
+        clearTimeout(fadeTimer);
+        if (!splashEl.classList.contains("is-visible") && !splashEl.classList.contains("is-fading")) {
+          splashEl.style.display = "none";
+          splashEl.style.visibility = "hidden";
+          return;
+        }
+        splashEl.classList.remove("is-visible");
+        splashEl.classList.add("is-fading");
+        fadeTimer = setTimeout(function () {
+          splashEl.classList.remove("is-fading");
+          splashEl.style.display = "none";
+          splashEl.style.visibility = "hidden";
+        }, 320);
+      }
+
+      function showSplashScreen(force) {
+        clearTimeout(autoTimer);
+        clearTimeout(fadeTimer);
+        splashEl.style.display = "";
+        splashEl.style.visibility = "";
+        splashEl.classList.remove("is-fading");
+        splashEl.classList.add("is-visible");
+        if (!force) {
+          safeSet("fiveDays_lastSplashDate", getTodayLocal());
+        }
+        var reducedMotion = false;
+        try {
+          reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        } catch (e) {}
+        var duration = reducedMotion ? 120 : (force ? 1600 : 1350);
+        autoTimer = setTimeout(function () { dismissSplash(); }, duration);
+      }
+
+      window.dismissSplash = dismissSplash;
+      window.showSplashScreen = showSplashScreen;
+
+      splashEl.addEventListener("click", dismissSplash, { passive: false });
+      splashEl.addEventListener("pointerup", dismissSplash, { passive: false });
+      splashEl.addEventListener("touchend", dismissSplash, { passive: false });
+      splashEl.addEventListener("keydown", dismissSplash);
+
+      window.addEventListener("pageshow", function (e) {
+        if (e && e.persisted) dismissSplash();
+      });
+
+      var splashEnabled = isSplashEnabled();
+      var todayLocal = getTodayLocal();
+      var lastSplashDate = safeGet("fiveDays_lastSplashDate");
+
+      var isReload = false;
+      try {
+        var navEntry = (window.performance && performance.getEntriesByType)
+          ? performance.getEntriesByType("navigation")[0]
+          : null;
+        isReload = navEntry
+          ? navEntry.type === "reload"
+          : Boolean(window.performance && performance.navigation && performance.navigation.type === 1);
+      } catch (e) {}
+
+      var wasDiscarded = Boolean(document.wasDiscarded);
+      var lastLinkTs = parseInt(safeGet("fiveDays_lastLinkClickTs") || "0", 10);
+      var returningFromReading = lastLinkTs > 0 && (Date.now() - lastLinkTs) < (15 * 60 * 1000);
+
+      if (splashEnabled && !wasDiscarded && !returningFromReading && (lastSplashDate !== todayLocal || isReload)) {
+        showSplashScreen(false);
+      }
+    })();
+  </script>
+
+  <div class="app-layout">
+    <!-- Desktop Navigation Rail -->
+    <aside class="nav-rail" aria-label="Desktop Navigation">
+      <svg class="brand-logo" style="margin-bottom:14px;" viewBox="0 0 512 512" aria-label="5 Days Logo">
+        <rect width="512" height="512" rx="118" fill="#6E472B"/>
+        <path d="M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z" fill="#FBF8F3"/>
+        <path d="M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z" fill="#F3EDE3"/>
+        <path d="M332 108h42v122l-21-18-21 18V108z" fill="#4F6352"/>
+        <text x="176" y="296" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="168" fill="#6E472B">5</text>
+        <rect x="288" y="262" width="92" height="14" rx="7" fill="#A66A2C" fill-opacity="0.75"/>
+        <rect x="288" y="296" width="72" height="14" rx="7" fill="#6E472B" fill-opacity="0.45"/>
+      </svg>
+      <button type="button" class="nav-tab active" data-tab="today">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <span>Today</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="schedule">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+        <span>Schedule</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="companion">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <span>Companion</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="progress">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <span>Progress</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="settings">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <span>Settings</span>
+      </button>
+    </aside>
+
+    <div class="app-shell">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="brand-group">
+          <svg class="brand-logo" viewBox="0 0 512 512" aria-label="5 Days Logo">
+            <rect width="512" height="512" rx="118" fill="#6E472B"/>
+            <path d="M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z" fill="#FBF8F3"/>
+            <path d="M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z" fill="#F3EDE3"/>
+            <path d="M332 108h42v122l-21-18-21 18V108z" fill="#4F6352"/>
+            <text x="176" y="296" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="168" fill="#6E472B">5</text>
+            <rect x="288" y="262" width="92" height="14" rx="7" fill="#A66A2C" fill-opacity="0.75"/>
+            <rect x="288" y="296" width="72" height="14" rx="7" fill="#6E472B" fill-opacity="0.45"/>
+          </svg>
+          <div>
+            <div class="brand-title">5 Days</div>
+            <div class="brand-subtitle" id="header-subtitle">Five Day Bible Reading</div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" id="quick-theme-btn" title="Switch Light or Dark Theme" aria-label="Toggle Theme">
+          <svg id="theme-icon-sun" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </header>
+
+      <!-- Main Tab Views -->
+      <main id="appMain">
+        <section id="tab-today" class="tab-view"></section>
+        <section id="tab-schedule" class="tab-view hidden"></section>
+        <section id="tab-companion" class="tab-view hidden"></section>
+        <section id="tab-progress" class="tab-view hidden"></section>
+        <section id="tab-settings" class="tab-view hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="today">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <span>Today</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="schedule">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+        <span>Schedule</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="companion">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <span>Companion</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="progress">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <span>Progress</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="settings">
+        <div class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Snackbar -->
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="restore-file-input" accept=".json,application/json" class="hidden" />
+  <input type="file" id="companion-pdf-input" accept=".pdf,application/pdf" class="hidden" />
+  <input type="file" id="companion-json-input" accept=".json,application/json" class="hidden" />
+
+  <script>
+    /* =========================================================================
+       0. SAFE STORAGE & ENVIRONMENT HELPERS (ANDROID WEBVIEW / IFRAME SAFE)
+       ========================================================================= */
+    const memoryStorage = new Map();
+
+    function safeStorageGet(key) {
+      try {
+        const val = localStorage.getItem(key);
+        if (val !== null) return val;
+      } catch (e) {}
+      return memoryStorage.has(key) ? memoryStorage.get(key) : null;
+    }
+
+    function safeStorageSet(key, val) {
+      memoryStorage.set(key, String(val));
+      try {
+        localStorage.setItem(key, String(val));
+      } catch (e) {}
+    }
+
+    function safeMatchMedia(query) {
+      try {
+        return Boolean(window.matchMedia && window.matchMedia(query).matches);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       1. COMPLETE 52-WEEK (260-DAY) FIVE DAY BIBLE READING SCHEDULE
+       ========================================================================= */
+    const READING_PLAN = [
+      ["Genesis 1-2; Psalm 19; Mark 1","Genesis 3-5; Mark 2","Genesis 6-8; Psalm 104; Mark 3","Genesis 9-11; Mark 4","Genesis 12-15; Psalm 148; Mark 5"],
+      ["Genesis 16-18; Mark 6","Genesis 19-20; Psalm 1; Mark 7","Genesis 21-23; Psalm 107; Mark 8","Genesis 24-25; Psalm 4; Mark 9","Genesis 26-27; Mark 10"],
+      ["Genesis 28-29; Mark 11","Genesis 30-31; Psalm 11; Mark 12","Genesis 32-34; Psalm 145; Mark 13","Genesis 35-37; Psalm 12; Mark 14","Genesis 38-40; Mark 15"],
+      ["Genesis 41-42; Mark 16","Genesis 43-44; Psalm 24; Galatians 1","Genesis 45-46; Psalm 108; Galatians 2","Genesis 47-48; Psalm 25; Galatians 3","Genesis 49-50; Galatians 4"],
+      ["Exodus 1-3; Galatians 5","Exodus 4-6; Galatians 6","Exodus 7-9; Psalm 105; Ephesians 1","Exodus 10-12; Ephesians 2","Exodus 13-15; Psalm 114; Ephesians 3"],
+      ["Exodus 16-18; Ephesians 4","Exodus 19-21; Psalm 33; Ephesians 5","Exodus 22-24; Psalm 109; Ephesians 6","Exodus 25-27; Psalm 90; Philippians 1","Exodus 28-31; Philippians 2"],
+      ["Exodus 32-34; Philippians 3","Exodus 35-37; Psalm 26; Philippians 4","Exodus 38-40; Hebrews 1","Leviticus 1-3; Psalm 27; Hebrews 2","Leviticus 4-7; Hebrews 3"],
+      ["Leviticus 8-11; Psalm 110; Hebrews 4","Leviticus 12-14; Psalm 111; Hebrews 5","Leviticus 15-18; Psalm 31; Hebrews 6","Leviticus 19-20; Hebrews 7","Leviticus 21-23; Hebrews 8"],
+      ["Leviticus 24-25; Psalm 81; Hebrews 9","Leviticus 26-27; Psalm 112; Hebrews 10","Numbers 1-2; Psalm 64; Hebrews 11","Numbers 3-5; Hebrews 12","Numbers 6-7; Hebrews 13"],
+      ["Numbers 8-11; Colossians 1","Numbers 12-14; Psalm 28; Colossians 2","Numbers 15-18; Psalm 113; Colossians 3","Numbers 19-21; Colossians 4","Numbers 22-25; Luke 1"],
+      ["Numbers 26-29; Luke 2","Numbers 30-33; Psalm 35; Luke 3","Numbers 34-36; Luke 4","Deuteronomy 1-3; Psalm 36; Luke 5","Deuteronomy 4-5; Luke 6"],
+      ["Deuteronomy 6-9; Luke 7","Deuteronomy 10-14; Psalm 5; Luke 8","Deuteronomy 15-18; Psalm 115; Luke 9","Deuteronomy 19-22; Psalm 6; Luke 10","Deuteronomy 23-26; Luke 11"],
+      ["Deuteronomy 27-31; Luke 12","Deuteronomy 32-34; Psalm 13; Luke 13","Joshua 1-4; Psalm 143; Luke 14","Joshua 5-8; Psalm 14; Luke 15","Joshua 9-13; Luke 16"],
+      ["Joshua 14-17; Luke 17","Joshua 18-21; Psalm 15; Luke 18","Joshua 22-24; Psalm 116; Luke 19","Judges 1-3; Psalm 16; Luke 20","Judges 4-6; Luke 21"],
+      ["Judges 7-8; Luke 22","Judges 9-11; Psalm 17; Luke 23","Judges 12-16; Psalm 146; Luke 24","Judges 17-18; Psalm 21; Acts 1","Judges 19-21; Acts 2"],
+      ["Ruth 1-2; Acts 3","Ruth 3-4; Psalm 37; Acts 4","1 Samuel 1-2; Psalm 120; Acts 5","1 Samuel 3-5; Psalm 23; Acts 6","1 Samuel 6-8; Acts 7"],
+      ["1 Samuel 9-10; Acts 8","1 Samuel 11-13; Psalm 38; Acts 9","1 Samuel 14; Psalm 124; Acts 10","1 Samuel 15-16; 1 Chronicles 1; Psalm 39; Acts 11","1 Samuel 17; 1 Chronicles 2; Acts 12"],
+      ["1 Samuel 18-19; 1 Chronicles 3; Psalm 59; Acts 13","1 Samuel 20; 1 Chronicles 4; Psalms 56, 57, 142; Acts 14","1 Samuel 21-22; 1 Chronicles 5; Psalm 52; Acts 15","1 Samuel 23-24; 1 Chronicles 6; Psalm 54; Acts 16","1 Samuel 25; 1 Chronicles 7; Acts 17"],
+      ["1 Samuel 26-27; 1 Chronicles 8; Acts 18","1 Samuel 28-29; 1 Chronicles 9; Acts 19","1 Samuel 30-31; 1 Chronicles 10; Acts 20","2 Samuel 1-2; 1 Chronicles 11; Psalms 96, 106; Acts 21","2 Samuel 3-5; 1 Chronicles 12; Psalm 122; Acts 22"],
+      ["2 Samuel 6; 1 Chronicles 13; Psalm 60; Acts 23","1 Chronicles 14-16; Acts 24","2 Samuel 7-8; 1 Chronicles 17; Psalm 132; Acts 25","2 Samuel 9-10; 1 Chronicles 18-19; Psalm 89; Acts 26","2 Samuel 11-12; 1 Chronicles 20; Psalms 51, 32; Acts 27"],
+      ["2 Samuel 13-14; Acts 28","2 Samuel 15-17; Psalms 3, 63; Romans 1","2 Samuel 18-20; Psalm 34; Romans 2","2 Samuel 21-23; Psalm 18; Romans 3","2 Samuel 24; 1 Chronicles 21; Romans 4"],
+      ["1 Chronicles 22-25; Psalm 78; Romans 5","1 Kings 1; 1 Chronicles 26-28; Romans 6","1 Kings 2; 1 Chronicles 29; Romans 7","1 Kings 3; 2 Chronicles 1; Psalm 42; Romans 8","1 Kings 4; Proverbs 1-2; Psalm 43; Romans 9"],
+      ["Proverbs 3-5; Romans 10","Proverbs 6-7; Psalm 7; Romans 11","Proverbs 8-10; Psalm 144; Romans 12","Proverbs 11-13; Psalm 8; Romans 13","Proverbs 14-15; Romans 14"],
+      ["Proverbs 16-18; Romans 15","Proverbs 19-21; Psalm 40; Romans 16","Proverbs 22-23; Psalm 117; 1 Thessalonians 1","Proverbs 24-25; Psalm 41; 1 Thessalonians 2","Proverbs 26-28; 1 Thessalonians 3"],
+      ["Proverbs 29-31; 1 Thessalonians 4","Song of Solomon 1-3; Psalm 72; 1 Thessalonians 5","Song of Solomon 4-6; 2 Thessalonians 1","Song of Solomon 7-8; Psalm 127; 2 Thessalonians 2","1 Kings 5; 2 Chronicles 2; 2 Thessalonians 3"],
+      ["1 Kings 6; 2 Chronicles 3; 1 Timothy 1","1 Kings 7; 2 Chronicles 4; Psalm 44; 1 Timothy 2","1 Kings 8; Psalm 30; 1 Timothy 3","2 Chronicles 5-7; Psalm 121; 1 Timothy 4","1 Kings 9; 2 Chronicles 8; 1 Timothy 5"],
+      ["1 Kings 10-11; 2 Chronicles 9; 1 Timothy 6","Ecclesiastes 1-3; Psalm 45; 2 Timothy 1","Ecclesiastes 4-6; Psalm 125; 2 Timothy 2","Ecclesiastes 7-9; Psalm 46; 2 Timothy 3","Ecclesiastes 10-12; 2 Timothy 4"],
+      ["1 Kings 12; 2 Chronicles 10-11; Titus 1","1 Kings 13-14; 2 Chronicles 12; Psalm 47; Titus 2","1 Kings 15; 2 Chronicles 13-14; Titus 3","2 Chronicles 15-16; 1 Kings 16; Philemon","1 Kings 17-18; Psalm 119; Jude"],
+      ["1 Kings 19-21; 2 Chronicles 17; Psalm 129; Matthew 1","1 Kings 22; 2 Chronicles 18; Matthew 2","2 Chronicles 19-20; 2 Kings 1; Psalm 20; Matthew 3","2 Kings 2-3; Psalm 48; Matthew 4","2 Kings 4-6; Matthew 5"],
+      ["2 Kings 7-8; 2 Chronicles 21; Matthew 6","2 Kings 9-10; Psalm 49; Matthew 7","2 Chronicles 22-23; 2 Kings 11; Psalm 131; Matthew 8","2 Chronicles 24; 2 Kings 12; Psalm 50; Matthew 9","Joel 1-3; Matthew 10"],
+      ["Jonah 1-4; Matthew 11","2 Kings 13-14; 2 Chronicles 25; Psalm 53; Matthew 12","Amos 1-3; Matthew 13","Amos 4-6; Psalm 55; Matthew 14","Amos 7-9; Matthew 15"],
+      ["Hosea 1-3; Matthew 16","Hosea 4-6; Psalm 58; Matthew 17","Hosea 7-10; Matthew 18","Hosea 11-13; Matthew 19","Hosea 14; 2 Chronicles 26-27; Psalm 61; Matthew 20"],
+      ["2 Kings 15-16; Matthew 21","Isaiah 1-3; Psalm 9; Matthew 22","Isaiah 4-6; Matthew 23","Micah 1-4; Psalm 10; Matthew 24","Micah 5-7; Matthew 25"],
+      ["Isaiah 7-10; Psalm 22; Matthew 26","Isaiah 11-13; Psalm 118; Matthew 27","Isaiah 14-16; Matthew 28","Isaiah 17-19; Psalm 62; 1 Corinthians 1","Isaiah 20-22; 1 Corinthians 2"],
+      ["Isaiah 23-25; 1 Corinthians 3","Isaiah 26-29; Psalm 65; 1 Corinthians 4","Isaiah 30-32; 1 Corinthians 5","Isaiah 33-35; 1 Corinthians 6","2 Chronicles 28; 2 Kings 17; Psalm 66; 1 Corinthians 7"],
+      ["2 Chronicles 29-31; 1 Corinthians 8","2 Kings 18-19; 2 Chronicles 32; Psalm 67; 1 Corinthians 9","Isaiah 36-37; Psalm 123; 1 Corinthians 10","2 Kings 20; Isaiah 38-40; Psalm 68; 1 Corinthians 11","Isaiah 41-44; 1 Corinthians 12"],
+      ["Isaiah 45-48; 1 Corinthians 13","Isaiah 49-52; Psalm 69; 1 Corinthians 14","Isaiah 53-55; Psalm 128; 1 Corinthians 15","Isaiah 56-59; Psalm 70; 1 Corinthians 16","Isaiah 60-63; 2 Corinthians 1"],
+      ["Isaiah 64-66; 2 Corinthians 2","2 Kings 21; 2 Chronicles 33; Psalm 71; 2 Corinthians 3","Nahum 1-3; Psalm 149; 2 Corinthians 4","2 Kings 22-23; Psalm 73; 2 Corinthians 5","2 Chronicles 34-35; 2 Corinthians 6"],
+      ["Habakkuk 1-3; 2 Corinthians 7","Zephaniah 1-3; Psalm 74; 2 Corinthians 8","Jeremiah 1-4; Psalm 130; 2 Corinthians 9","Jeremiah 5-7; Psalm 75; 2 Corinthians 10","Jeremiah 8-10; 2 Corinthians 11"],
+      ["Jeremiah 11-13; 2 Corinthians 12","Jeremiah 14-16; Psalm 76; 2 Corinthians 13","Jeremiah 17-20; James 1","Jeremiah 22, 23, 26; Psalm 77; James 2","Jeremiah 25, 35, 36, 45; Psalm 133; James 3"],
+      ["Jeremiah 27, 28, 29, 24; James 4","Jeremiah 37, 21, 34; Psalm 79; James 5","Jeremiah 30-33; 1 Peter 1","Jeremiah 38, 39, 52; 1 Peter 2","2 Kings 24-25; 2 Chronicles 36; Psalm 126; 1 Peter 3"],
+      ["Lamentations 1-5; Psalm 137; 1 Peter 4","Obadiah; Jeremiah 40-42; Psalm 147; 1 Peter 5","Jeremiah 43, 44, 46; 2 Peter 1","Jeremiah 47, 48, 49; Psalm 80; 2 Peter 2","Jeremiah 50-51; 2 Peter 3"],
+      ["Ezekiel 1-3; John 1","Ezekiel 4-6; Psalm 82; John 2","Ezekiel 7-9; John 3","Ezekiel 10-12; Psalm 83; John 4","Ezekiel 13-15; Psalm 136; John 5"],
+      ["Ezekiel 16-18; John 6","Ezekiel 19-21; Psalm 84; John 7","Ezekiel 22-24; Psalm 134; John 8","Ezekiel 25-27; Psalm 85; John 9","Ezekiel 28-30; John 10"],
+      ["Ezekiel 31-33; John 11","Ezekiel 34-36; Psalm 86; John 12","Ezekiel 37-39; Psalm 87; John 13","Ezekiel 40-42; John 14","Ezekiel 43-45; Psalm 135; John 15"],
+      ["Ezekiel 46-48; John 16","Daniel 1-3; Psalm 88; John 17","Daniel 4-6; John 18","Daniel 7-9; Psalm 91; John 19","Daniel 10-12; John 20"],
+      ["Ezra 1-2; John 21","Ezra 3-4; Psalm 92; 1 John 1","Haggai; Zechariah 1; Psalm 138; 1 John 2","Zechariah 2-5; Psalm 93; 1 John 3","Zechariah 6-8; 1 John 4"],
+      ["Zechariah 9-11; 1 John 5","Zechariah 12-14; Psalm 94; 2 John","Ezra 5-6; Psalm 95; 3 John","Esther 1-3; Psalm 139; Revelation 1","Esther 4-6; Revelation 2"],
+      ["Esther 7-10; Revelation 3","Ezra 7-10; Psalm 97; Revelation 4","Nehemiah 1-3; Revelation 5","Nehemiah 4-6; Psalm 98; Revelation 6","Nehemiah 7-9; Psalm 140; Revelation 7"],
+      ["Nehemiah 10-13; Revelation 8","Malachi; Psalm 2; Revelation 9","Job 1-3; Psalm 29; Revelation 10","Job 4-7; Psalm 99; Revelation 11","Job 8-11; Revelation 12"],
+      ["Job 12-14; Psalm 100; Revelation 13","Job 15-17; Revelation 14","Job 18-20; Psalm 141; Revelation 15","Job 21-23; Psalm 101; Revelation 16","Job 24-27; Revelation 17"],
+      ["Job 28-30; Revelation 18","Job 31-33; Psalm 102; Revelation 19","Job 34-36; Revelation 20","Job 37-39; Psalm 103; Revelation 21","Job 40-42; Psalm 150; Revelation 22"]
+    ];
+
+    /* =========================================================================
+       2. PUBLISHER CONTENT — MARK ROBERTS / LOWER LIGHT PUBLICATIONS
+       ========================================================================= */
+    const SIX_KEY_PASSAGES = [
+      {
+        num: 1,
+        ref: "Genesis 3:1-24",
+        dayId: "1-2",
+        title: "Sin Enters the World",
+        body: "This is easily the most important passage in the Bible. If Genesis 3 never happens, humanity remains in perfect fellowship with God in the Garden and all creation stays in harmony. Instead, sin enters the world and nothing is ever the same again. The rest of the Bible—all of it—is about God's plan to restore men and women to His fellowship. Watch for Genesis 3:15, the first promise that the Messiah will come, and notice how Revelation 22:1-2 restores the Tree of Life lost here."
+      },
+      {
+        num: 2,
+        ref: "Genesis 12:1-3",
+        dayId: "1-5",
+        title: "Three Promises to Abraham",
+        body: "After Genesis 3 and even after the Flood, humanity proves helpless to fix the sin problem. In Genesis 12, God steps in and chooses Abraham to be the head of the family through which salvation will come. God makes three great promises: (1) his descendants will become a great nation, (2) they will inherit the land of Canaan, and (3) through his family the Messiah will come to bless all people with salvation from sin. The entire Old Testament follows these three promises through Abraham's descendants, Israel."
+      },
+      {
+        num: 3,
+        ref: "Exodus 24:9-11",
+        dayId: "6-3",
+        title: "Eating in God's Presence at Sinai",
+        body: "This often-overlooked passage is huge in the Bible story. Moses, Aaron, Aaron's two sons, and seventy elders of Israel ascend Mount Sinai and eat with God! Some of the fellowship lost in Eden is now being restored through the Law of Moses. While not yet perfect fellowship, the covenant laws of Exodus, Leviticus, and Numbers teach Israel about God's holiness and the seriousness of sin—leading us to Christ (Galatians 3:24)."
+      },
+      {
+        num: 4,
+        ref: "Deuteronomy 28-32",
+        dayId: "13-1",
+        title: "The Forecast of Israel's History",
+        body: "These chapters forecast much of the Israelite history you will read in Judges, Samuel, Kings, and Chronicles. They spell out what God will do when Israel is faithful and what will happen when they turn to idols. As you read the historical books and prophets, remember you are watching God's Word come to pass exactly as promised—including drought (28:23-24) and foreign invasion (28:49ff)."
+      },
+      {
+        num: 5,
+        ref: "2 Samuel 7:1-16",
+        dayId: "20-3",
+        title: "The Everlasting Dynasty of David",
+        body: "King David wants to build God a physical temple, but God is so moved by David's devotion that He promises to build David a 'house'—a ruling dynasty whose son will sit on the throne forever. This refines the Abrahamic promise: the coming Messiah will not only be an Israelite, He will be from the tribe of Judah and the royal family of David—ultimately fulfilled in Jesus, King of Kings."
+      },
+      {
+        num: 6,
+        ref: "Jeremiah 31:33-34",
+        dayId: "41-3",
+        title: "Promise of the New Covenant",
+        body: "The final Old Testament milestone announces something new God will do through the Messiah: a New Covenant written on the heart where real forgiveness of sin is given and God declares, 'I will be their God, and they shall be My people.' That is why Matthew 1:1 opens with 'The book of the genealogy of Jesus Christ, the son of David, the son of Abraham'—Jesus is the fulfillment of the entire Bible's story!"
+      }
+    ];
+
+    const MILESTONE_BY_DAY = {};
+    SIX_KEY_PASSAGES.forEach(function (m) { MILESTONE_BY_DAY[m.dayId] = m; });
+
+    const BOOK_INTROS = {
+      "Genesis": "Welcome to the book of origins—the origins of our world (chs. 1-2), the nations (chs. 3-11), and Israel (chs. 12-50). Spanning two thousand years, Genesis develops key themes: God is Creator, sin's consequences are disastrous, and God's purpose is to restore humanity to fellowship through Abraham's descendants.",
+      "Exodus": "A direct sequel to Genesis, Exodus records the defining redemptive event of the Old Testament. God delivers Israel from Egyptian bondage, reveals His power and love, enters covenant with them at Sinai, and dwells in their midst in the Tabernacle.",
+      "Leviticus": "Israel is in covenant with a holy God at Sinai. Leviticus is the blueprint for living as holy people in God's presence—covering sacrifices (chs. 1-7), priesthood (8-10), purity (11-15), the Day of Atonement (16), and the Holiness Code (17-26).",
+      "Numbers": "Named for two censuses (chs. 1 & 26), Numbers recounts Israel's journey from Sinai to the edge of Canaan, the tragic unbelief at Kadesh Barnea, forty years of wilderness wandering, and God's faithful guidance of a new generation.",
+      "Deuteronomy": "Four sermons by Moses structured like an ancient covenant treaty, calling Israel to wholehearted love and obedience as they stand at the Jordan. Quoted 83 times across 21 New Testament books, Deuteronomy anchors the rest of the Old Testament.",
+      "Joshua": "Joshua rejoins the Abrahamic promise thread as Israel enters and inherits the Promised Land. Its main purpose is not merely military history, but demonstrating God's absolute faithfulness to keep every promise He made.",
+      "Judges": "Covering the 'wild west' era of Israel's history (key verse: 21:25), Judges highlights both human rebellion—through repeated cycles of apostasy, oppression, crying out, and deliverance—and God's astonishing patience and mercy.",
+      "Ruth": "Set during the dark days of the Judges, Ruth shines with hope, loyalty, and quiet providence. Watch God faithfully working behind the scenes to redeem Naomi and Ruth and bring forth the family line of David and Jesus.",
+      "1 Samuel": "Originally one scroll with 2 Samuel, 1 Samuel bridges the chaotic era of the Judges to the monarchy—following Samuel (chs. 1-7), Saul's rise and rejection (8-15), and God's choice of David (16-31).",
+      "2 Samuel": "Continues David's story as God establishes him as king over all Israel, makes the great Messianic dynasty promise in chapter 7, and honestly records both David's triumphs and the painful fallout of his sin.",
+      "1 Kings": "Traces Israel from Solomon's glorious wisdom and Temple construction to the tragic division of the kingdom into North (Israel) and South (Judah), introducing the prophetic ministry of Elijah.",
+      "2 Kings": "Follows the divided kingdoms through Elisha's miracles, faithful reforms under Hezekiah and Josiah, and the persistent idolatry that leads to Assyria's capture of Israel (722 BC) and Babylon's destruction of Jerusalem (586 BC).",
+      "1 Chronicles": "Written to remind returning exiles of God's covenant faithfulness, 1 Chronicles traces the lineage from Adam to David and highlights David's wholehearted devotion to worship and Temple preparations.",
+      "2 Chronicles": "Focuses on the southern kingdom of Judah, the Temple, and David's royal line—emphasizing that when kings and people seek the Lord He blesses them, and closing with Cyrus's decree to return home.",
+      "Ezra": "Recounts the return of the Jewish remnant from Babylonian captivity (539 BC), the rebuilding of the Temple under Zerubbabel, and Ezra's arrival (458 BC) to restore obedience to God's Law.",
+      "Nehemiah": "Nehemiah leads the rebuilding of Jerusalem's ruined walls in 445 BC despite fierce opposition, modeling prayerful leadership, courage, and spiritual renewal alongside Ezra.",
+      "Esther": "Set in the Persian palace during Xerxes's reign (between Ezra 6 and 7). Though God's name is never explicitly mentioned, His sovereign providence is unmistakable on every page as He preserves His people.",
+      "Job": "Placed at the end of the schedule, Job wrestles with integrity and faith (1:9): does Job serve God only because it pays? Through intense suffering and debate, Job learns to trust the Sovereign Creator.",
+      "Psalm": "The Psalms are Israel's inspired songbook of laments, thanksgiving, royal songs, trust, hymns, and wisdom. Identify the psalm's type, watch for Hebrew parallelism (the second line expanding the first), and read slowly.",
+      "Psalms": "The Psalms are Israel's inspired songbook of laments, thanksgiving, royal songs, trust, hymns, and wisdom. Identify the psalm's type, watch for Hebrew parallelism, and read slowly.",
+      "Proverbs": "Intensely practical wisdom from God's perspective on everyday life. Remember that proverbs are general truths—not rigid ironclad guarantees—and are best digested slowly and thoughtfully.",
+      "Ecclesiastes": "Explores 'vanity' (fleetingness) under the sun—testing pleasure, work, and wealth—before reaching its climactic conclusion in chapter 12: fear God and keep His commandments.",
+      "Song of Solomon": "A vibrant, poetic celebration of the pure love, commitment, and joy of marriage as God designed it—meant to be read at face value rather than forced into arbitrary allegory.",
+      "Isaiah": "Perhaps the greatest of the prophets (quoted or alluded to over 60 times in the NT), Isaiah ministered from 750-700 BC—warning of judgment (chs. 1-39) and proclaiming comfort and the Suffering Servant Messiah (chs. 40-66).",
+      "Jeremiah": "Preached over 40 emotional years leading up to Jerusalem's fall in 586 BC. Because the book is not arranged chronologically, this schedule orders Jeremiah's chapters by king so the history flows clearly.",
+      "Lamentations": "Five poetic laments (four arranged as Hebrew alphabet acrostics) mourning Jerusalem's 586 BC destruction, yet anchoring hope in God's steadfast covenant love (3:22-24).",
+      "Ezekiel": "Prophesying to exiles in Babylon after 597 BC, Ezekiel explains why Jerusalem must fall (chs. 1-24), declares God's sovereignty over foreign nations (25-32), and brings restoration hope (33-48).",
+      "Daniel": "Shows how to stand faithfully for God in exile while revealing God's absolute sovereignty over world empires (Babylon, Persia, Greece, Rome) and the coming everlasting Kingdom of the Son of Man.",
+      "Hosea": "Hosea lives out his message to the Northern Kingdom—illustrating both Israel's heartbreaking spiritual adultery and God's relentless, pursuing covenant love.",
+      "Joel": "Using a devastating locust plague as a wake-up call, Joel proclaims 'the Day of the Lord' (a day of divine judgment), calls for heartfelt repentance, and foretells the outpouring of the Spirit at Pentecost.",
+      "Amos": "A herdsman sent north during Jeroboam II's prosperous reign, Amos confronts Israel's hypocrisy, complacency, and social injustice against the poor.",
+      "Obadiah": "A concise oracle of judgment against Edom for pridefully gloating over and aiding in Jerusalem's 586 BC downfall—reminding us that God's justice prevails.",
+      "Jonah": "Sent to Israel's dreaded enemy Nineveh, Jonah's story reveals God's astonishing compassion and mercy for all nations, challenging Israel's narrow exclusivism.",
+      "Micah": "A contemporary of Isaiah who confronts corrupt leaders and social oppression while prophesying the Shepherd-King Messiah to be born in Bethlehem (5:2) and God's covenant mercy (7:18-20).",
+      "Nahum": "A century after Jonah, Nineveh has returned to brutal wickedness. Nahum announces God's decisive judgment on Assyria and comfort for Judah.",
+      "Habakkuk": "Wrestles honestly with why God allows evil and uses wicked Babylon to judge Judah, arriving at the great faith principle: 'the righteous shall live by his faith' (2:4).",
+      "Zephaniah": "Prophesying during Josiah's reign, Zephaniah warns of the coming 'Day of the Lord' against complacency and shallow reform, yet closes with a joyful promise of a restored remnant.",
+      "Haggai": "One of the few prophets whose audience immediately obeyed! Haggai urges returning exiles in 520 BC to put God first and finish rebuilding the Temple.",
+      "Zechariah": "The prophet of hope, using vivid night visions and rich Messianic prophecies to encourage spiritual renewal and point forward to the Branch, the coming King and Priest.",
+      "Malachi": "God's final Old Testament word for 400 years, confronting spiritual apathy, half-hearted worship, and unfaithfulness while pointing ahead to John the Baptist and the coming Messiah.",
+      "Matthew": "The most Jewish of the Gospels, showing Jesus as the prophesied Son of David and Son of Abraham, preserving five major teaching blocks including the Sermon on the Mount.",
+      "Mark": "Fast-paced and action-filled ('immediately'), written likely for a Roman audience to showcase Jesus's decisive power, authority, and sacrificial service as the Son of God.",
+      "Luke": "A carefully researched portrait of Jesus emphasizing historical certainty, the Holy Spirit, prayer, compassion for outsiders and Gentiles, and the cost of true discipleship.",
+      "John": "Uniquely crafted around seven signs and 'I AM' declarations to lead readers to one conclusion: Jesus is the Christ, the Son of God, and believing in Him brings eternal life (20:30-31).",
+      "Acts": "Luke's sequel showing how the risen Jesus continues His work through the Holy Spirit and the early church—spreading the Gospel from Jerusalem to Judea, Samaria, and Rome.",
+      "Romans": "Paul's letter to a divided Jewish-Gentile church in Rome, emphasizing that all have sinned, all are justified by faith in Christ, and all are called to unified, Spirit-led living.",
+      "1 Corinthians": "Paul's practical Q&A to a gifted but struggling church—addressing division, purity, Christian liberty, worship, love (ch. 13), and the certainty of the resurrection (ch. 15).",
+      "2 Corinthians": "Paul's most personal letter, defending his genuine apostleship, celebrating God's strength in human weakness, and urging generous giving for needy saints.",
+      "Galatians": "Written to counter teachers insisting Gentiles must keep the Law of Moses to be saved; Paul passionately defends justification by faith in Christ and freedom to walk by the Spirit.",
+      "Ephesians": "A prison epistle celebrating who we are 'in Christ' (chs. 1-3)—saved by grace and united as one body—followed by practical guidance on walking worthily (chs. 4-6).",
+      "Philippians": "Paul's warm thank-you letter from prison overflowing with joy, humility (2:5-11), unity, and contentment in Christ.",
+      "Colossians": "Exalts the absolute supremacy and sufficiency of Christ against false philosophies and man-made religious rules.",
+      "1 Thessalonians": "An early, encouraging letter to a young church enduring persecution—calling for holy living and offering comfort regarding Christ's return.",
+      "2 Thessalonians": "Clarifies misunderstandings about the timing of Christ's return, encourages steadfastness under trial, and urges diligent daily work.",
+      "1 Timothy": "Paul's instructions to a young preacher on guarding sound doctrine, orderly worship, church leadership, and godly character.",
+      "2 Timothy": "Paul's final letter before execution—a moving charge to Timothy to stay courageous, hold fast to inspired Scripture (3:16-17), and finish the race.",
+      "Titus": "Practical guidance for setting church leadership in order on Crete and letting God's grace train believers for good works.",
+      "Philemon": "A personal postcard of Gospel forgiveness, appealing to Philemon to welcome back his runaway slave Onesimus as a beloved brother in Christ.",
+      "Hebrews": "A 'word of exhortation' (13:22) encouraging weary Christians to persevere by showing Jesus's superiority as our Great High Priest and the mediator of a better covenant.",
+      "James": "The 'Proverbs of the New Testament'—calling believers to be doers of the Word (1:22), taming the tongue, showing practical mercy, and living out active faith.",
+      "1 Peter": "Warm, pastoral encouragement to suffering Christians to stand firm in hope, live honorably in a hostile world, and follow Christ's example.",
+      "2 Peter": "Peter's farewell testament urging spiritual growth, grounding faith in Scripture, and guarding against false teachers who mock Christ's return.",
+      "1 John": "Closely linked to John's Gospel, offering clear tests of genuine fellowship with God: walking in the light, confessing Christ came in the flesh, and loving our brothers and sisters.",
+      "2 John": "A brief letter urging believers to walk in truth and love while refusing to endorse false teachers.",
+      "3 John": "Commends Gaius's hospitality toward Gospel workers and warns against the self-centered ambition of Diotrephes.",
+      "Jude": "An urgent call to contend for the faith once for all delivered to the saints and resist ungodly false teachers.",
+      "Revelation": "Apocalyptic encouragement written to persecuted first-century Christians—using bold Old Testament imagery to assure believers that God is on the throne, Christ the Lamb conquers, and the faithful will dwell with God forever."
+    };
+
+    const PATH_LETTERS = [
+      { key: "p", letter: "P", title: "Praise", prompt: "What in today's reading reveals God's character or works and leads you to praise Him?" },
+      { key: "a", letter: "A", title: "Admonish", prompt: "What admonishes you to change, repent, or do better? Is there an example to follow or avoid?" },
+      { key: "t", letter: "T", title: "Trust", prompt: "What promise, prophecy, or act of faithfulness builds your trust in God today?" },
+      { key: "h", letter: "H", title: "Hope", prompt: "What encourages you and gives you hope to endure and persevere in following Jesus?" }
+    ];
+
+    const FIVE_KEYS = [
+      {
+        num: 1,
+        title: "Tie your Bible reading to something you enjoy",
+        verse: "Psalm 119:97 — \"O how I love Your law! It is my meditation all the day.\"",
+        body: "One of the surest ways to fail at Bible reading is turning it into a chore. Pair your reading with something you already look forward to—a favorite cup of coffee or tea, a dedicated pen and journal, or a quiet spot outdoors—so you genuinely look forward to opening Scripture."
+      },
+      {
+        num: 2,
+        title: "Set a specific time and place (plus a backup time)",
+        verse: "Acts 17:11 — \"They received the word with all eagerness, examining the Scriptures daily.\"",
+        body: "Habit research shows that people who commit to a specific time and place follow through 91% of the time—compared to just 29% for vague intentions. Name your exact time and place now, and pick a backup time so an unexpected morning never wipes out your reading."
+      },
+      {
+        num: 3,
+        title: "Never miss two days in a row",
+        verse: "Ezra 7:10 — \"For Ezra had set his heart to study the law of the Lord and to practice it.\"",
+        body: "Everyone misses a day occasionally—that is why this schedule only assigns five readings a week. Quitting happens when misses pile up. Don't beat yourself up if you skip a day; simply make sure you are back in the Word the very next day."
+      },
+      {
+        num: 4,
+        title: "Don't be discouraged if a 'magic moment' doesn't happen",
+        verse: "Hebrews 4:12 — \"For the word of God is living and active...\"",
+        body: "You don't need a picture-perfect setting or a dramatic emotional rush every morning. Spiritual growth is usually slow and steady—like the tortoise and the hare. Regularly soaking in God's Word transforms you over time, even on ordinary days."
+      },
+      {
+        num: 5,
+        title: "Always apply to your life what you read",
+        verse: "Psalm 119:27 & Psalm 19:8 — \"The precepts of the Lord are right, rejoicing the heart.\"",
+        body: "Our goal is transformation, not just information. Leave a few minutes after reading to meditate—turning the text over in your mind using the P.A.T.H. tool so Bible reading becomes Bible living."
+      }
+    ];
+
+    /* =========================================================================
+       3. BIBLE BOOK METADATA & SMART LINK GENERATOR
+       ========================================================================= */
+    const BOOK_MAP = {
+      "Genesis": { usfm: "GEN", blb: "gen", logos: "Gen" },
+      "Exodus": { usfm: "EXO", blb: "exo", logos: "Exod" },
+      "Leviticus": { usfm: "LEV", blb: "lev", logos: "Lev" },
+      "Numbers": { usfm: "NUM", blb: "num", logos: "Num" },
+      "Deuteronomy": { usfm: "DEU", blb: "deu", logos: "Deut" },
+      "Joshua": { usfm: "JOS", blb: "jos", logos: "Josh" },
+      "Judges": { usfm: "JDG", blb: "jdg", logos: "Judg" },
+      "Ruth": { usfm: "RUT", blb: "rth", logos: "Ruth" },
+      "1 Samuel": { usfm: "1SA", blb: "1sa", logos: "1Sam" },
+      "2 Samuel": { usfm: "2SA", blb: "2sa", logos: "2Sam" },
+      "1 Kings": { usfm: "1KI", blb: "1ki", logos: "1Kgs" },
+      "2 Kings": { usfm: "2KI", blb: "2ki", logos: "2Kgs" },
+      "1 Chronicles": { usfm: "1CH", blb: "1ch", logos: "1Chr" },
+      "2 Chronicles": { usfm: "2CH", blb: "2ch", logos: "2Chr" },
+      "Ezra": { usfm: "EZR", blb: "ezr", logos: "Ezra" },
+      "Nehemiah": { usfm: "NEH", blb: "neh", logos: "Neh" },
+      "Esther": { usfm: "EST", blb: "est", logos: "Esth" },
+      "Job": { usfm: "JOB", blb: "job", logos: "Job" },
+      "Psalm": { usfm: "PSA", blb: "psa", logos: "Ps" },
+      "Psalms": { usfm: "PSA", blb: "psa", logos: "Ps" },
+      "Proverbs": { usfm: "PRO", blb: "pro", logos: "Prov" },
+      "Ecclesiastes": { usfm: "ECC", blb: "ecc", logos: "Eccl" },
+      "Song of Solomon": { usfm: "SNG", blb: "sng", logos: "Song" },
+      "Isaiah": { usfm: "ISA", blb: "isa", logos: "Isa" },
+      "Jeremiah": { usfm: "JER", blb: "jer", logos: "Jer" },
+      "Lamentations": { usfm: "LAM", blb: "lam", logos: "Lam" },
+      "Ezekiel": { usfm: "EZK", blb: "eze", logos: "Ezek" },
+      "Daniel": { usfm: "DAN", blb: "dan", logos: "Dan" },
+      "Hosea": { usfm: "HOS", blb: "hos", logos: "Hos" },
+      "Joel": { usfm: "JOL", blb: "joe", logos: "Joel" },
+      "Amos": { usfm: "AMO", blb: "amo", logos: "Amos" },
+      "Obadiah": { usfm: "OBA", blb: "oba", logos: "Obad" },
+      "Jonah": { usfm: "JON", blb: "jon", logos: "Jonah" },
+      "Micah": { usfm: "MIC", blb: "mic", logos: "Mic" },
+      "Nahum": { usfm: "NAM", blb: "nah", logos: "Nah" },
+      "Habakkuk": { usfm: "HAB", blb: "hab", logos: "Hab" },
+      "Zephaniah": { usfm: "ZEP", blb: "zep", logos: "Zeph" },
+      "Haggai": { usfm: "HAG", blb: "hag", logos: "Hag" },
+      "Zechariah": { usfm: "ZEC", blb: "zec", logos: "Zech" },
+      "Malachi": { usfm: "MAL", blb: "mal", logos: "Mal" },
+      "Matthew": { usfm: "MAT", blb: "mat", logos: "Matt" },
+      "Mark": { usfm: "MRK", blb: "mar", logos: "Mark" },
+      "Luke": { usfm: "LUK", blb: "luk", logos: "Luke" },
+      "John": { usfm: "JHN", blb: "jhn", logos: "John" },
+      "Acts": { usfm: "ACT", blb: "act", logos: "Acts" },
+      "Romans": { usfm: "ROM", blb: "rom", logos: "Rom" },
+      "1 Corinthians": { usfm: "1CO", blb: "1co", logos: "1Cor" },
+      "2 Corinthians": { usfm: "2CO", blb: "2co", logos: "2Cor" },
+      "Galatians": { usfm: "GAL", blb: "gal", logos: "Gal" },
+      "Ephesians": { usfm: "EPH", blb: "eph", logos: "Eph" },
+      "Philippians": { usfm: "PHP", blb: "phl", logos: "Phil" },
+      "Colossians": { usfm: "COL", blb: "col", logos: "Col" },
+      "1 Thessalonians": { usfm: "1TH", blb: "1th", logos: "1Thess" },
+      "2 Thessalonians": { usfm: "2TH", blb: "2th", logos: "2Thess" },
+      "1 Timothy": { usfm: "1TI", blb: "1ti", logos: "1Tim" },
+      "2 Timothy": { usfm: "2TI", blb: "2ti", logos: "2Tim" },
+      "Titus": { usfm: "TIT", blb: "tit", logos: "Titus" },
+      "Philemon": { usfm: "PHM", blb: "phm", logos: "Phlm" },
+      "Hebrews": { usfm: "HEB", blb: "heb", logos: "Heb" },
+      "James": { usfm: "JAS", blb: "jas", logos: "Jas" },
+      "1 Peter": { usfm: "1PE", blb: "1pe", logos: "1Pet" },
+      "2 Peter": { usfm: "2PE", blb: "2pe", logos: "2Pet" },
+      "1 John": { usfm: "1JN", blb: "1jn", logos: "1John" },
+      "2 John": { usfm: "2JN", blb: "2jn", logos: "2John" },
+      "3 John": { usfm: "3JN", blb: "3jn", logos: "3John" },
+      "Jude": { usfm: "JUD", blb: "jde", logos: "Jude" },
+      "Revelation": { usfm: "REV", blb: "rev", logos: "Rev" }
+    };
+
+    const TRANSLATIONS = {
+      CSB: { name: "CSB — Christian Standard Bible", yvId: 1713, yvCode: "CSB", bg: "CSB", logos: "CSB", blb: "csb", step: "CSB" },
+      ESV: { name: "ESV — English Standard Version", yvId: 59, yvCode: "ESV", bg: "ESV", logos: "ESV", blb: "esv", step: "ESV" },
+      NIV: { name: "NIV — New International Version", yvId: 111, yvCode: "NIV", bg: "NIV", logos: "NIV", blb: "niv", step: "NIV" },
+      NASB: { name: "NASB — New American Standard Bible", yvId: 2692, yvCode: "NASB2020", bg: "NASB", logos: "NASB2020", blb: "nasb20", step: "NASB2020" },
+      NLT: { name: "NLT — New Living Translation", yvId: 116, yvCode: "NLT", bg: "NLT", logos: "NLT", blb: "nlt", step: "NLT" },
+      KJV: { name: "KJV — King James Version", yvId: 1, yvCode: "KJV", bg: "KJV", logos: "KJV", blb: "kjv", step: "KJV" },
+      NKJV: { name: "NKJV — New King James Version", yvId: 114, yvCode: "NKJV", bg: "NKJV", logos: "NKJV", blb: "nkjv", step: "NKJV" }
+    };
+
+    const TOOLS = {
+      youversion: { name: "YouVersion (Bible App)", supportsCombined: false },
+      logos: { name: "Logos Bible App", supportsCombined: false },
+      biblegateway: { name: "Bible Gateway", supportsCombined: true },
+      blb: { name: "Blue Letter Bible", supportsCombined: false },
+      step: { name: "STEP Bible", supportsCombined: false }
+    };
+
+    function parsePassage(raw) {
+      const trimmed = raw.trim();
+      const bookNames = Object.keys(BOOK_MAP).sort((a, b) => b.length - a.length);
+      let book = "";
+      let rest = "";
+      for (const b of bookNames) {
+        if (trimmed === b || trimmed.startsWith(b + " ")) {
+          book = b;
+          rest = trimmed.slice(b.length).trim();
+          break;
+        }
+      }
+      const meta = BOOK_MAP[book] || { usfm: "GEN", blb: "gen", logos: "Gen" };
+      let firstChapter = 1;
+      let chapters = [];
+
+      if (!rest) {
+        chapters = [1];
+      } else if (rest.includes(",")) {
+        chapters = rest.split(",").map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+        if (chapters.length) firstChapter = chapters[0];
+      } else if (rest.includes("-")) {
+        const parts = rest.split("-");
+        const s = parseInt(parts[0].trim(), 10);
+        const e = parseInt(parts[1].trim(), 10);
+        if (!isNaN(s) && !isNaN(e)) {
+          firstChapter = s;
+          for (let c = s; c <= e; c++) chapters.push(c);
+        }
+      } else {
+        const n = parseInt(rest, 10);
+        if (!isNaN(n)) { firstChapter = n; chapters = [n]; }
+      }
+      return { raw: trimmed, book, rest, firstChapter, chapters, chapterCount: Math.max(1, chapters.length), meta };
+    }
+
+    function buildPassageUrl(passageStr, toolKey, translationKey, isCombined) {
+      const tr = TRANSLATIONS[translationKey] || TRANSLATIONS.CSB;
+      if (isCombined || toolKey === "biblegateway") {
+        return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passageStr)}&version=${encodeURIComponent(tr.bg)}`;
+      }
+      if (toolKey === "step") {
+        return `https://www.stepbible.org/?q=${encodeURIComponent(`version=${tr.step}|reference=${passageStr}`)}`;
+      }
+      const p = parsePassage(passageStr);
+      if (toolKey === "youversion") {
+        return `https://www.bible.com/bible/${tr.yvId}/${p.meta.usfm}.${p.firstChapter}.${tr.yvCode}`;
+      }
+      if (toolKey === "logos") {
+        const refPart = p.rest ? `${p.meta.logos}${p.rest.replace(/\s+/g, "")}` : `${p.meta.logos}1`;
+        return `https://ref.ly/${encodeURIComponent(refPart)};${encodeURIComponent(tr.logos)}`;
+      }
+      if (toolKey === "blb") {
+        return `https://www.blueletterbible.org/${tr.blb}/${p.meta.blb}/${p.firstChapter}/1/`;
+      }
+      return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passageStr)}&version=${encodeURIComponent(tr.bg)}`;
+    }
+
+    /* =========================================================================
+       4. INDEXEDDB OFFLINE CACHE FOR FULL 175-PAGE READER'S COMPANION
+       ========================================================================= */
+    const IDB_NAME = "five_days_companion_db";
+    const IDB_VERSION = 1;
+    let companionCache = { loaded: false, otByDay: {}, psalms: {}, ntChapters: {}, importedAt: null };
+    let pdfImportProgress = null;
+
+    function openCompanionDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("companion")) {
+              db.createObjectStore("companion");
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+
+    async function loadCompanionCache() {
+      try {
+        const db = await openCompanionDB();
+        const tx = db.transaction("companion", "readonly");
+        const store = tx.objectStore("companion");
+        const data = await new Promise((res, rej) => {
+          const r = store.get("full_v1");
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+        if (data && data.loaded) {
+          companionCache = data;
+          return true;
+        }
+      } catch (e) {}
+
+      try {
+        if (location.protocol && location.protocol.startsWith("http")) {
+          const resp = await fetch("./companion-data.json", { cache: "no-cache" });
+          if (resp.ok) {
+            const json = await resp.json();
+            if (json && (json.otByDay || json.psalms || json.ntChapters)) {
+              await saveCompanionCache({
+                loaded: true,
+                otByDay: json.otByDay || {},
+                psalms: json.psalms || {},
+                ntChapters: json.ntChapters || {},
+                importedAt: json.importedAt || new Date().toISOString()
+              });
+              return true;
+            }
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function saveCompanionCache(payload) {
+      companionCache = payload;
+      try {
+        const db = await openCompanionDB();
+        const tx = db.transaction("companion", "readwrite");
+        tx.objectStore("companion").put(payload, "full_v1");
+        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+      } catch (e) {
+        showSnackbar("Saved in memory for this session.");
+      }
+    }
+
+    async function clearCompanionCache() {
+      companionCache = { loaded: false, otByDay: {}, psalms: {}, ntChapters: {}, importedAt: null };
+      try {
+        const db = await openCompanionDB();
+        const tx = db.transaction("companion", "readwrite");
+        tx.objectStore("companion").delete("full_v1");
+      } catch (e) {}
+      renderCurrentTab();
+      showSnackbar("Offline PDF cache cleared");
+    }
+
+    function loadPdfJs() {
+      return new Promise((resolve, reject) => {
+        if (window.pdfjsLib) return resolve(window.pdfjsLib);
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = () => reject(new Error("Could not load PDF.js. Check internet connection."));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function handleCompanionPdfUpload(file) {
+      try {
+        pdfImportProgress = { pct: 4, msg: "Loading PDF engine..." };
+        renderCurrentTab();
+
+        const pdfjsLib = await loadPdfJs();
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const total = pdf.numPages;
+
+        let otText = "";
+        let psalmsText = "";
+        let ntText = "";
+        let section = "pre";
+
+        for (let p = 1; p <= total; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const pageStr = content.items.map(it => it.str).join(" ").replace(/\s+/g, " ").trim();
+
+          if (p >= 5 && /Week\s+1\s*[-–]/i.test(pageStr) && section === "pre") section = "ot";
+          if (p >= 95 && /Reader.?s\s+Companion\s+to\s+The\s+Psalms/i.test(pageStr)) section = "psalms";
+          if (p >= 125 && /Reader.?s\s+Companion\s+for\s+the\s+New\s+Testament/i.test(pageStr)) section = "nt";
+
+          if (section === "ot") otText += "\n" + pageStr;
+          else if (section === "psalms") psalmsText += "\n" + pageStr;
+          else if (section === "nt") ntText += "\n" + pageStr;
+
+          if (p % 6 === 0 || p === total) {
+            pdfImportProgress = { pct: Math.round((p / total) * 88) + 5, msg: `Parsing page ${p} of ${total}...` };
+            renderCurrentTab();
+          }
+        }
+
+        pdfImportProgress = { pct: 95, msg: "Indexing Old Testament, Psalms & New Testament..." };
+        renderCurrentTab();
+
+        const otByDay = {};
+        const weekParts = otText.split(/(?=Week\s+\d{1,2}\s*[-–])/i);
+        for (const chunk of weekParts) {
+          const wm = chunk.match(/^Week\s+(\d{1,2})/i);
+          if (!wm) continue;
+          const w = parseInt(wm[1], 10);
+          if (w < 1 || w > 52) continue;
+          const readingParts = chunk.split(/(?=Reading\s+(?:[1-5]|Five)\b)/i);
+          for (const rc of readingParts) {
+            const rm = rc.match(/^Reading\s+([1-5]|Five)/i);
+            if (!rm) continue;
+            const d = rm[1].toLowerCase() === "five" ? 5 : parseInt(rm[1], 10);
+            const clean = rc.replace(/^Reading\s+(?:[1-5]|Five)\s*[-–]?\s*/i, "").trim();
+            if (clean.length > 20) otByDay[`${w}-${d}`] = clean;
+          }
+        }
+
+        const psalms = {};
+        const psParts = psalmsText.split(/(?=Psalm\s+\d{1,3}\b)/i);
+        for (const pc of psParts) {
+          const pm = pc.match(/^Psalm\s+(\d{1,3})\b/i);
+          if (!pm) continue;
+          const num = parseInt(pm[1], 10);
+          if (num >= 1 && num <= 150 && pc.length > 40) {
+            psalms[String(num)] = pc.replace(/^Psalm\s+\d{1,3}\s*/i, "").trim();
+          }
+        }
+
+        const ntChapters = {};
+        const ntWeekParts = ntText.split(/(?=Week\s+\d{1,2}\s*[-–])/i);
+        for (const nwc of ntWeekParts) {
+          const wm = nwc.match(/^Week\s+(\d{1,2})/i);
+          if (!wm) continue;
+          const w = parseInt(wm[1], 10);
+          if (w >= 1 && w <= 52) ntChapters[`week-${w}`] = nwc.trim();
+        }
+
+        await saveCompanionCache({
+          loaded: true,
+          otByDay,
+          psalms,
+          ntChapters,
+          importedAt: new Date().toISOString()
+        });
+
+        pdfImportProgress = null;
+        renderCurrentTab();
+        showSnackbar(`Companion cached offline (${Object.keys(otByDay).length} OT days, ${Object.keys(psalms).length} Psalms)!`);
+      } catch (err) {
+        pdfImportProgress = null;
+        renderCurrentTab();
+        showSnackbar(err.message || "Could not parse PDF.");
+      }
+    }
+
+    function exportCompanionJson() {
+      if (!companionCache.loaded) {
+        showSnackbar("Import the Reader's Companion PDF first.");
+        return;
+      }
+      downloadTextFile(JSON.stringify(companionCache), "companion-data.json", "application/json");
+      showSnackbar("companion-data.json exported!");
+    }
+
+    /* =========================================================================
+       5. STATE MANAGEMENT
+       ========================================================================= */
+    const STORAGE_KEY = "five_days_app_v2";
+
+    const DEFAULT_STATE = {
+      completedDays: {},
+      checkedPassages: {},
+      notes: {},
+      pathNotes: {},
+      habitPlan: {
+        enjoyment: "",
+        primaryTime: "06:30",
+        primaryPlace: "",
+        backupTime: "20:30",
+        backupPlace: ""
+      },
+      settings: {
+        paperMode: false,
+        tool: "youversion",
+        linkStyle: "smart",
+        translation: "CSB",
+        startDate: "2027-01-04",
+        theme: "auto",
+        splashEnabled: true,
+        defaultNoteMode: "path",
+        autoExpandCompanion: false,
+        reminderEnabled: false,
+        reminderTime: "06:30",
+        backupReminderTime: "20:30"
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY) || safeStorageGet("five_days_app_v1");
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          completedDays: parsed.completedDays || {},
+          checkedPassages: parsed.checkedPassages || {},
+          notes: parsed.notes || {},
+          pathNotes: parsed.pathNotes || {},
+          habitPlan: Object.assign({}, DEFAULT_STATE.habitPlan, parsed.habitPlan || {}),
+          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {})
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "today";
+    let viewingIndex = null;
+    let todayNoteMode = state.settings.defaultNoteMode || "path";
+    let todayCompanionOpen = Boolean(state.settings.autoExpandCompanion);
+    let scheduleSort = "next-unread";
+    let scheduleSearch = "";
+    let showPlanOrderInfo = false;
+    let expandedWeeks = new Set();
+    let companionSubTab = "reader";
+    let selectedIntroBook = "Genesis";
+    let simDaysBehind = null;
+    let showAdvancedSettings = false;
+    let deferredInstallPrompt = null;
+
+    function saveState() {
+      try {
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. DATE & SCHEDULE HELPERS
+       ========================================================================= */
+    function parseLocalDate(isoStr) {
+      const parts = (isoStr || "2027-01-04").split("-").map(Number);
+      return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    }
+
+    function addDays(date, days) {
+      const d = new Date(date.getTime());
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function formatShortDate(date) {
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function getWeekDateRange(weekNum) {
+      const start = addDays(parseLocalDate(state.settings.startDate), (weekNum - 1) * 7);
+      const end = addDays(start, 6);
+      return `${formatShortDate(start)} – ${formatShortDate(end)}`;
+    }
+
+    function getDayIdFromIndex(idx) {
+      const w = Math.floor(idx / 5) + 1;
+      const d = (idx % 5) + 1;
+      return `${w}-${d}`;
+    }
+
+    function indexFromDayId(dayId) {
+      const parts = dayId.split("-").map(Number);
+      return (parts[0] - 1) * 5 + (parts[1] - 1);
+    }
+
+    function getNextUnreadIndex() {
+      for (let i = 0; i < 260; i++) {
+        if (!state.completedDays[getDayIdFromIndex(i)]) return i;
+      }
+      return 259;
+    }
+
+    function getScheduleStatus() {
+      const start = parseLocalDate(state.settings.startDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const completedCount = Object.keys(state.completedDays).length;
+
+      if (today < start) {
+        const diffDays = Math.ceil((start - today) / 86400000);
+        return {
+          pillClass: "status-upcoming",
+          label: `Starts ${formatShortDate(start)}, ${start.getFullYear()} (${diffDays}d)`,
+          behindCount: 0
+        };
+      }
+
+      const daysElapsed = Math.floor((today - start) / 86400000);
+      const fullWeeks = Math.floor(daysElapsed / 7);
+      const dayInWeek = Math.min(5, (daysElapsed % 7) + 1);
+      const expected = Math.min(260, fullWeeks * 5 + dayInWeek);
+      const diff = completedCount - expected;
+
+      if (diff >= 0) {
+        return {
+          pillClass: "status-ontrack",
+          label: diff === 0 ? "On Track" : `${diff} Day${diff === 1 ? "" : "s"} Ahead`,
+          behindCount: 0
+        };
+      }
+      return {
+        pillClass: "status-behind",
+        label: `${Math.abs(diff)} Day${Math.abs(diff) === 1 ? "" : "s"} Behind`,
+        behindCount: Math.abs(diff)
+      };
+    }
+
+    function getConsistencyMetrics() {
+      const timestamps = Object.values(state.completedDays)
+        .filter(Boolean)
+        .map(iso => new Date(iso).toISOString().slice(0, 10));
+      const uniqueDates = Array.from(new Set(timestamps)).sort();
+      if (!uniqueDates.length) return { streak: 0, daysSinceLast: null, missedTwoInARow: false };
+
+      const lastDate = parseLocalDate(uniqueDates[uniqueDates.length - 1]);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const daysSinceLast = Math.max(0, Math.floor((today - lastDate) / 86400000));
+
+      let streak = 1;
+      for (let i = uniqueDates.length - 1; i > 0; i--) {
+        const cur = parseLocalDate(uniqueDates[i]);
+        const prev = parseLocalDate(uniqueDates[i - 1]);
+        const gap = Math.round((cur - prev) / 86400000);
+        if (gap <= 2) streak++;
+        else break;
+      }
+      return { streak, daysSinceLast, missedTwoInARow: daysSinceLast >= 2 };
+    }
+
+    function estimateChaptersRead() {
+      let total = 0;
+      for (const dayId of Object.keys(state.completedDays)) {
+        const parts = dayId.split("-").map(Number);
+        const w = parts[0], d = parts[1];
+        if (READING_PLAN[w - 1] && READING_PLAN[w - 1][d - 1]) {
+          READING_PLAN[w - 1][d - 1].split(";").forEach(p => {
+            total += parsePassage(p).chapterCount;
+          });
+        }
+      }
+      return total;
+    }
+
+    function hasAnyNote(dayId) {
+      if (state.notes[dayId] && state.notes[dayId].trim()) return true;
+      const pn = state.pathNotes[dayId];
+      if (!pn) return false;
+      return Boolean((pn.p && pn.p.trim()) || (pn.a && pn.a.trim()) || (pn.t && pn.t.trim()) || (pn.h && pn.h.trim()));
+    }
+
+    /* =========================================================================
+       7. THEME, SNACKBAR & MODAL
+       ========================================================================= */
+    function applyTheme() {
+      const pref = state.settings.theme || "auto";
+      const isDark = pref === "dark" || (pref === "auto" && safeMatchMedia("(prefers-color-scheme: dark)"));
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", isDark ? "#171310" : "#FBF8F3");
+      const sun = document.getElementById("theme-icon-sun");
+      const moon = document.getElementById("theme-icon-moon");
+      if (sun) sun.classList.toggle("hidden", !isDark);
+      if (moon) moon.classList.toggle("hidden", isDark);
+    }
+
+    let snackbarTimer = null;
+    function showSnackbar(msg) {
+      const el = document.getElementById("snackbar");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(snackbarTimer);
+      snackbarTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(html) {
+      const box = document.getElementById("modal-box");
+      const bd = document.getElementById("modal-backdrop");
+      if (!box || !bd) return;
+      box.innerHTML = html;
+      bd.classList.add("open");
+    }
+
+    function closeModal() {
+      const bd = document.getElementById("modal-backdrop");
+      if (bd) bd.classList.remove("open");
+    }
+
+    function openMilestoneModal(dayId) {
+      const m = MILESTONE_BY_DAY[dayId];
+      if (!m) return;
+      const url = buildPassageUrl(m.ref, state.settings.tool, state.settings.translation, false);
+      openModal(`
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <span class="milestone-badge" style="cursor:default;">★ Key Story Milestone ${m.num} of 6</span>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
+        <h2 class="font-scripture" style="margin:0 0 10px;font-size:1.3rem;">${m.ref} — ${m.title}</h2>
+        <div class="companion-prose" style="margin-bottom:16px;"><p>${m.body}</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+          ${!state.settings.paperMode ? `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="m3-btn m3-btn-sm m3-btn-tonal">Read ${m.ref} ↗</a>` : ""}
+          <button type="button" class="m3-btn m3-btn-sm m3-btn-primary" onclick="closeModal()">Done</button>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       8. COMPANION NOTES HELPER FOR A DAY
+       ========================================================================= */
+    function buildDayCompanionHtml(dayId, weekNum, passages) {
+      const blocks = [];
+
+      if (companionCache.loaded) {
+        if (companionCache.otByDay && companionCache.otByDay[dayId]) {
+          blocks.push(`
+            <div style="margin-bottom:12px;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Old Testament Notes (Full Companion)</div>
+              <div class="companion-prose"><p>${escapeHtml(companionCache.otByDay[dayId])}</p></div>
+            </div>
+          `);
+        }
+        passages.forEach(pStr => {
+          const parsed = parsePassage(pStr);
+          if ((parsed.book === "Psalm" || parsed.book === "Psalms") && companionCache.psalms) {
+            parsed.chapters.forEach(ch => {
+              const psNote = companionCache.psalms[String(ch)];
+              if (psNote) {
+                blocks.push(`
+                  <div style="margin-bottom:12px;">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Psalm ${ch} Notes</div>
+                    <div class="companion-prose"><p>${escapeHtml(psNote)}</p></div>
+                  </div>
+                `);
+              }
+            });
+          }
+        });
+        if (companionCache.ntChapters && companionCache.ntChapters[`week-${weekNum}`]) {
+          blocks.push(`
+            <div style="margin-bottom:12px;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Week ${weekNum} New Testament Notes</div>
+              <div class="companion-prose"><p>${escapeHtml(companionCache.ntChapters[`week-${weekNum}`])}</p></div>
+            </div>
+          `);
+        }
+      }
+
+      const seenBooks = new Set();
+      passages.forEach(pStr => {
+        const b = parsePassage(pStr).book;
+        if (b && !seenBooks.has(b) && BOOK_INTROS[b]) {
+          seenBooks.add(b);
+          blocks.push(`
+            <div style="margin-bottom:10px;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--primary);margin-bottom:3px;">About ${b}</div>
+              <div class="companion-prose" style="font-size:0.93rem;"><p>${BOOK_INTROS[b]}</p></div>
+            </div>
+          `);
+        }
+      });
+
+      if (!companionCache.loaded) {
+        blocks.push(`
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--outline);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;color:var(--text-muted);">Want full chapter-by-chapter commentary offline?</span>
+            <button type="button" class="small-chip-btn" onclick="switchTab('companion')">Import 175-Page PDF</button>
+          </div>
+        `);
+      }
+      return blocks.join("");
+    }
+
+    /* =========================================================================
+       9. TAB 1: TODAY
+       ========================================================================= */
+    function renderToday() {
+      const container = document.getElementById("tab-today");
+      if (!container) return;
+      if (viewingIndex === null) viewingIndex = getNextUnreadIndex();
+
+      const weekNum = Math.floor(viewingIndex / 5) + 1;
+      const dayNum = (viewingIndex % 5) + 1;
+      const dayId = `${weekNum}-${dayNum}`;
+      const rawReading = READING_PLAN[weekNum - 1][dayNum - 1];
+      const passages = rawReading.split(";").map(s => s.trim()).filter(Boolean);
+      const isDayDone = Boolean(state.completedDays[dayId]);
+      const checkedArr = state.checkedPassages[dayId] || [];
+      const status = getScheduleStatus();
+      const milestone = MILESTONE_BY_DAY[dayId];
+      const nextUnread = getNextUnreadIndex();
+
+      const { paperMode, tool, linkStyle, translation } = state.settings;
+      const toolInfo = TOOLS[tool] || TOOLS.youversion;
+      const useCombinedBtn = !paperMode && (linkStyle === "combined" || (linkStyle === "smart" && toolInfo.supportsCombined));
+      const showIndividualLinks = !paperMode && !useCombinedBtn;
+
+      const pn = state.pathNotes[dayId] || { p: "", a: "", t: "", h: "" };
+      const qn = state.notes[dayId] || "";
+
+      const subEl = document.getElementById("header-subtitle");
+      if (subEl) subEl.textContent = `Week ${weekNum} of 52 • ${Object.keys(state.completedDays).length}/260 days`;
+
+      container.innerHTML = `
+        <article class="m3-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="status-pill ${status.pillClass}">${status.label}</span>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <button type="button" class="icon-btn" style="width:36px;height:36px;" onclick="stepViewingDay(-1)" ${viewingIndex <= 0 ? "disabled style='opacity:0.35;'" : ""} aria-label="Previous Day">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="small-chip-btn" onclick="viewingIndex = getNextUnreadIndex(); renderToday();" ${viewingIndex === nextUnread ? "style='opacity:0.5;'" : ""}>Next Unread</button>
+              <button type="button" class="icon-btn" style="width:36px;height:36px;" onclick="stepViewingDay(1)" ${viewingIndex >= 259 ? "disabled style='opacity:0.35;'" : ""} aria-label="Next Day">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">
+            Week ${weekNum} • Day ${dayNum} of 5
+          </div>
+          <h1 class="font-scripture" style="margin:4px 0 4px;font-size:1.52rem;font-weight:600;line-height:1.25;">
+            ${rawReading}
+          </h1>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">
+            ${getWeekDateRange(weekNum)} • ${paperMode ? "Paper Bible Mode" : `${toolInfo.name} (${translation})`}
+          </div>
+
+          ${milestone ? `
+            <div style="margin-bottom:14px;">
+              <button type="button" class="milestone-badge" onclick="openMilestoneModal('${dayId}')">
+                ★ Key Story Milestone: ${milestone.ref} — ${milestone.title}
+              </button>
+            </div>
+          ` : ""}
+
+          ${useCombinedBtn ? `
+            <a
+              href="${buildPassageUrl(rawReading, tool, translation, true)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="event.stopPropagation();"
+              class="m3-btn m3-btn-tonal m3-btn-full"
+              style="margin-bottom:14px;"
+            >
+              Read Full Day (${translation}) ↗
+            </a>
+          ` : ""}
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+            ${passages.map((pStr, idx) => {
+              const checked = isDayDone || Boolean(checkedArr[idx]);
+              const url = buildPassageUrl(pStr, tool, translation, false);
+              return `
+                <div class="passage-item ${checked ? "checked" : ""}">
+                  <button
+                    type="button"
+                    class="mini-check ${checked ? "checked" : ""}"
+                    onclick="event.stopPropagation(); togglePassageCheck('${dayId}', ${idx}, ${passages.length});"
+                    aria-pressed="${checked}"
+                    aria-label="Mark ${escapeHtml(pStr)} read"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <div class="passage-label font-scripture" style="flex:1;font-size:1.08rem;font-weight:600;">${pStr}</div>
+                  ${showIndividualLinks ? `
+                    <a
+                      href="${url}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onclick="event.stopPropagation();"
+                      class="passage-link-btn"
+                    >
+                      Read ↗
+                    </a>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <button
+            type="button"
+            class="m3-btn m3-btn-full ${isDayDone ? "m3-btn-outlined" : "m3-btn-primary"}"
+            onclick="toggleDayComplete('${dayId}', true)"
+          >
+            ${isDayDone ? "✓ Completed (Tap to Mark Unread)" : "Mark Day Complete"}
+          </button>
+        </article>
+
+        <!-- Expandable Reader's Companion Panel -->
+        <article class="m3-card" style="padding:16px 20px;">
+          <button
+            type="button"
+            onclick="todayCompanionOpen = !todayCompanionOpen; renderToday();"
+            style="width:100%;border:none;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:0;font-family:inherit;text-align:left;"
+          >
+            <div>
+              <div style="font-weight:700;font-size:1rem;">Reader's Companion</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
+                ${companionCache.loaded ? "Full 175-Page Offline Notes • Mark Roberts" : "Book Introductions & Study Context • Mark Roberts"}
+              </div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transform:rotate(${todayCompanionOpen ? "180deg" : "0deg"});transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          ${todayCompanionOpen ? `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline);">${buildDayCompanionHtml(dayId, weekNum, passages)}</div>` : ""}
+        </article>
+
+        <!-- Daily Reflections (P.A.T.H. Journal + Quick Note) -->
+        <article class="m3-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">Daily Reflection</div>
+              <div id="note-save-status" style="font-size:0.75rem;color:var(--text-muted);">Saved on device</div>
+            </div>
+            <div class="segmented" style="width:210px;">
+              <button type="button" class="${todayNoteMode === "path" ? "active" : ""}" onclick="todayNoteMode='path'; renderToday();">P.A.T.H.</button>
+              <button type="button" class="${todayNoteMode === "quick" ? "active" : ""}" onclick="todayNoteMode='quick'; renderToday();">Quick Note</button>
+            </div>
+          </div>
+
+          ${todayNoteMode === "path" ? `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${PATH_LETTERS.map(item => `
+                <div>
+                  <label style="display:block;font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:4px;">${item.letter} — ${item.title}</label>
+                  <textarea
+                    class="m3-textarea path-textarea"
+                    placeholder="${item.prompt}"
+                    oninput="handlePathNoteInput('${dayId}', '${item.key}', this.value)"
+                  >${escapeHtml(pn[item.key] || "")}</textarea>
+                </div>
+              `).join("")}
+            </div>
+          ` : `
+            <textarea
+              class="m3-textarea"
+              placeholder="Write your reflections, prayers, or key verses from Week ${weekNum}, Day ${dayNum}..."
+              oninput="handleQuickNoteInput('${dayId}', this.value)"
+            >${escapeHtml(qn)}</textarea>
+          `}
+        </article>
+      `;
+    }
+
+    function stepViewingDay(delta) {
+      viewingIndex = Math.max(0, Math.min(259, (viewingIndex === null ? 0 : viewingIndex) + delta));
+      renderToday();
+    }
+
+    function togglePassageCheck(dayId, pIdx, totalPassages) {
+      if (state.completedDays[dayId]) {
+        delete state.completedDays[dayId];
+        state.checkedPassages[dayId] = Array.from({ length: totalPassages }, (_, i) => i !== pIdx);
+      } else {
+        const arr = state.checkedPassages[dayId] ? state.checkedPassages[dayId].slice() : Array(totalPassages).fill(false);
+        arr[pIdx] = !arr[pIdx];
+        state.checkedPassages[dayId] = arr;
+        if (arr.every(Boolean)) {
+          state.completedDays[dayId] = new Date().toISOString();
+          showSnackbar("All passages checked — Day completed!");
+        }
+      }
+      saveState();
+      renderCurrentTab();
+    }
+
+    function toggleDayComplete(dayId, autoAdvance) {
+      if (state.completedDays[dayId]) {
+        delete state.completedDays[dayId];
+        delete state.checkedPassages[dayId];
+        saveState();
+        showSnackbar("Marked as unread");
+      } else {
+        state.completedDays[dayId] = new Date().toISOString();
+        saveState();
+        showSnackbar("Day completed!");
+        if (autoAdvance) viewingIndex = getNextUnreadIndex();
+      }
+      renderCurrentTab();
+    }
+
+    let noteSaveTimer = null;
+    function handleQuickNoteInput(dayId, val) {
+      const el = document.getElementById("note-save-status");
+      if (el) el.textContent = "Saving...";
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(() => {
+        if (val.trim()) state.notes[dayId] = val;
+        else delete state.notes[dayId];
+        saveState();
+        if (el) el.textContent = "Saved on device";
+      }, 280);
+    }
+
+    function handlePathNoteInput(dayId, key, val) {
+      const el = document.getElementById("note-save-status");
+      if (el) el.textContent = "Saving...";
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(() => {
+        const cur = state.pathNotes[dayId] || { p: "", a: "", t: "", h: "" };
+        cur[key] = val;
+        if (cur.p.trim() || cur.a.trim() || cur.t.trim() || cur.h.trim()) state.pathNotes[dayId] = cur;
+        else delete state.pathNotes[dayId];
+        saveState();
+        if (el) el.textContent = "Saved on device";
+      }, 280);
+    }
+
+    /* =========================================================================
+       10. TAB 2: SCHEDULE
+       ========================================================================= */
+    const SORT_OPTIONS = [
+      { id: "next-unread", title: "Next Unread First", desc: "Starts at your next unread reading and works forward." },
+      { id: "plan-order", title: "Week 1 to 52 (Plan Order)", desc: "Shows the full year in chronological order from Week 1 to Week 52." },
+      { id: "unread-only", title: "Unread Only", desc: "Hides completed days so you only see remaining readings." },
+      { id: "completed-notes", title: "Completed & Notes", desc: "Reviews finished days and your P.A.T.H. / daily reflections." }
+    ];
+
+    function renderSchedule() {
+      const container = document.getElementById("tab-schedule");
+      if (!container) return;
+      const currentWeek = Math.floor(getNextUnreadIndex() / 5) + 1;
+      if (expandedWeeks.size === 0) expandedWeeks.add(currentWeek);
+
+      const q = scheduleSearch.trim().toLowerCase();
+      const { paperMode, tool, translation } = state.settings;
+
+      let weekNumbers = Array.from({ length: 52 }, (_, i) => i + 1);
+      if (scheduleSort === "next-unread") {
+        weekNumbers = weekNumbers.slice(currentWeek - 1).concat(weekNumbers.slice(0, currentWeek - 1));
+      }
+
+      let weeksHtml = "";
+      let matchedCount = 0;
+
+      for (const w of weekNumbers) {
+        const days = READING_PLAN[w - 1];
+        let weekDone = 0;
+        const visibleDays = [];
+
+        for (let d = 1; d <= 5; d++) {
+          const dayId = `${w}-${d}`;
+          const done = Boolean(state.completedDays[dayId]);
+          if (done) weekDone++;
+          const text = days[d - 1];
+          const noted = hasAnyNote(dayId);
+          const milestone = MILESTONE_BY_DAY[dayId];
+
+          if (scheduleSort === "unread-only" && done) continue;
+          if (scheduleSort === "completed-notes" && !done && !noted) continue;
+
+          if (q) {
+            const pn = state.pathNotes[dayId];
+            const noteStr = `${state.notes[dayId] || ""} ${pn ? Object.values(pn).join(" ") : ""}`;
+            if (!`week ${w} ${text} ${noteStr}`.toLowerCase().includes(q)) continue;
+          }
+
+          visibleDays.push({ d, dayId, done, text, noted, milestone });
+        }
+
+        if (!visibleDays.length) continue;
+        matchedCount++;
+
+        const isExpanded = expandedWeeks.has(w) || q.length > 0 || scheduleSort === "completed-notes";
+
+        const daysHtml = isExpanded ? `
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--outline);">
+            ${visibleDays.map(item => {
+              const url = buildPassageUrl(item.text, tool, translation, true);
+              return `
+                <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:var(--surface-container);">
+                  <button
+                    type="button"
+                    class="mini-check ${item.done ? "checked" : ""}"
+                    style="margin-top:2px;"
+                    onclick="event.stopPropagation(); toggleDayComplete('${item.dayId}', false);"
+                    aria-pressed="${item.done}"
+                    aria-label="Mark Week ${w} Day ${item.d} complete"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                      <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);">DAY ${item.d}</span>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" class="small-chip-btn" onclick="event.stopPropagation(); openDayFromSchedule(${(w - 1) * 5 + (item.d - 1)});">
+                          ${item.noted ? "Notes & Companion" : "Open Day"}
+                        </button>
+                        ${!paperMode ? `
+                          <a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="small-chip-btn" style="color:var(--primary);">Read ↗</a>
+                        ` : ""}
+                      </div>
+                    </div>
+                    <div class="font-scripture" style="font-size:1.03rem;font-weight:600;margin-top:5px;${item.done ? "text-decoration:line-through;opacity:0.72;" : ""}">${item.text}</div>
+                    ${item.milestone ? `
+                      <div style="margin-top:6px;">
+                        <button type="button" class="milestone-badge" style="font-size:0.72rem;padding:4px 10px;" onclick="event.stopPropagation(); openMilestoneModal('${item.dayId}');">
+                          ★ Key Milestone: ${item.milestone.ref}
+                        </button>
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "";
+
+        weeksHtml += `
+          <div class="m3-card" id="week-card-${w}" style="padding:16px 18px;">
+            <div onclick="toggleWeekAccordion(${w})" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;">
+              <div>
+                <div style="font-weight:700;font-size:1rem;">Week ${w}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${getWeekDateRange(w)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="status-pill ${weekDone === 5 ? "status-ontrack" : "status-upcoming"}" style="font-size:0.74rem;">${weekDone}/5</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${isExpanded ? "180deg" : "0deg"});transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            ${daysHtml}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <input
+          type="search"
+          class="m3-input"
+          placeholder="Search by book, chapter, week, or your notes..."
+          value="${escapeHtml(scheduleSearch)}"
+          oninput="scheduleSearch = this.value; renderSchedule();"
+        />
+
+        <article class="m3-card" style="padding:16px 18px;">
+          <div style="font-weight:700;font-size:0.98rem;margin-bottom:4px;">Sort & Filter Readings</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Choose how you want the 52-week schedule arranged below.</div>
+          <div class="option-card-grid two-col">
+            ${SORT_OPTIONS.map(opt => `
+              <button type="button" class="option-card ${scheduleSort === opt.id ? "active" : ""}" onclick="scheduleSort = '${opt.id}'; renderSchedule();">
+                <div class="option-radio"></div>
+                <div>
+                  <div class="option-title">${opt.title}</div>
+                  <div class="option-desc">${opt.desc}</div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+
+        <article class="m3-card-tonal" style="padding:14px 18px;">
+          <button type="button" onclick="showPlanOrderInfo = !showPlanOrderInfo; renderSchedule();" style="width:100%;border:none;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:0;font-family:inherit;">
+            <span style="font-weight:700;font-size:0.92rem;">How This Plan Is Ordered</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${showPlanOrderInfo ? "180deg" : "0deg"});transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          ${showPlanOrderInfo ? `
+            <div style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+              <p style="margin:0 0 8px;"><strong>Chronological Old Testament:</strong> Old Testament books and Psalms are arranged as chronologically as possible (with Job placed at the end of the year).</p>
+              <p style="margin:0 0 8px;"><strong>Gospels Spaced Throughout:</strong> The four Gospels are spread across the year so you continually return to the life and teachings of Jesus.</p>
+              <p style="margin:0;"><strong>Read in Listed Order:</strong> Always read each day's passages in the exact order shown (for example, if Chronicles appears before Kings, read Chronicles first).</p>
+            </div>
+          ` : ""}
+        </article>
+
+        ${matchedCount ? weeksHtml : `<div class="m3-card" style="text-align:center;padding:32px;color:var(--text-muted);">No readings match this filter yet.</div>`}
+      `;
+    }
+
+    function toggleWeekAccordion(w) {
+      if (expandedWeeks.has(w)) expandedWeeks.delete(w);
+      else expandedWeeks.add(w);
+      renderSchedule();
+    }
+
+    function openDayFromSchedule(idx) {
+      viewingIndex = idx;
+      switchTab("today");
+    }
+
+    function jumpToWeek(w) {
+      scheduleSearch = "";
+      scheduleSort = "plan-order";
+      expandedWeeks.add(w);
+      switchTab("schedule");
+      setTimeout(() => {
+        const el = document.getElementById(`week-card-${w}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    /* =========================================================================
+       11. TAB 3: COMPANION HUB
+       ========================================================================= */
+    function renderCompanion() {
+      const container = document.getElementById("tab-companion");
+      if (!container) return;
+      const { paperMode, tool, translation } = state.settings;
+
+      const pills = `
+        <div class="sub-pill-row">
+          <button type="button" class="sub-pill ${companionSubTab === "reader" ? "active" : ""}" onclick="companionSubTab='reader'; renderCompanion();">Reader's Companion</button>
+          <button type="button" class="sub-pill ${companionSubTab === "six" ? "active" : ""}" onclick="companionSubTab='six'; renderCompanion();">Six Key Passages</button>
+          <button type="button" class="sub-pill ${companionSubTab === "path" ? "active" : ""}" onclick="companionSubTab='path'; renderCompanion();">P.A.T.H. Tool</button>
+          <button type="button" class="sub-pill ${companionSubTab === "stay" ? "active" : ""}" onclick="companionSubTab='stay'; renderCompanion();">Stay All Year</button>
+        </div>
+      `;
+
+      let body = "";
+
+      if (companionSubTab === "reader") {
+        const bookList = Object.keys(BOOK_INTROS).filter(b => b !== "Psalms");
+        body = `
+          <article class="m3-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <h2 style="margin:0;font-size:1.08rem;font-weight:700;">Full 175-Page Reader's Companion</h2>
+              <span class="status-pill ${companionCache.loaded ? "status-ontrack" : "status-upcoming"}">
+                ${companionCache.loaded ? "Full PDF Loaded Offline" : "Built-in Introductions"}
+              </span>
+            </div>
+            <p style="margin:0 0 14px;font-size:0.84rem;color:var(--text-muted);line-height:1.5;">
+              Import your <code>Readers-Companion-2024-edition-COMPLETE.pdf</code> once to unlock Mark Roberts's complete Old Testament, Psalms, and New Testament chapter notes directly inside every daily reading—100% offline.
+            </p>
+            ${pdfImportProgress ? `
+              <div style="margin-bottom:12px;">
+                <div style="font-size:0.8rem;font-weight:600;margin-bottom:6px;">${pdfImportProgress.msg} (${pdfImportProgress.pct}%)</div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pdfImportProgress.pct}%;"></div></div>
+              </div>
+            ` : ""}
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="m3-btn m3-btn-sm m3-btn-primary" onclick="document.getElementById('companion-pdf-input').click()">
+                ${companionCache.loaded ? "Re-Import Companion PDF" : "Import 175-Page Companion PDF"}
+              </button>
+              <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="document.getElementById('companion-json-input').click()">
+                Import companion-data.json
+              </button>
+            </div>
+          </article>
+
+          <article class="m3-card">
+            <h2 style="margin:0 0 4px;font-size:1.08rem;font-weight:700;">Preface — Reading with Understanding</h2>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">By Mark Roberts • Lower Light Publications</div>
+            <div class="companion-prose">
+              <p>The goal of <em>The Reader's Companion</em> is to make the Scriptures more understandable so that we don't merely gain knowledge, but are transformed into doers of the Word (James 1:22). When we understand what we read, we are encouraged to persevere.</p>
+              <p><strong>Always do the readings in the order given on the Schedule.</strong> If Chronicles is listed before Kings, read Chronicles first. Putting history, prophets, and psalms together in their historical setting enhances understanding.</p>
+              <p><strong>Don't quit if you fall behind</strong> or even miss a week or two. Just pick right back up where the schedule is and begin anew. Make the determination today: <em>I will do this. I will not quit.</em></p>
+            </div>
+          </article>
+
+          <article class="m3-card">
+            <h2 style="margin:0 0 10px;font-size:1.05rem;font-weight:700;">Book Introductions (All 66 Books)</h2>
+            <select class="m3-select" style="margin-bottom:12px;" onchange="selectedIntroBook = this.value; renderCompanion();">
+              ${bookList.map(b => `<option value="${b}" ${selectedIntroBook === b ? "selected" : ""}>${b}</option>`).join("")}
+            </select>
+            <div class="companion-prose"><p>${BOOK_INTROS[selectedIntroBook] || ""}</p></div>
+          </article>
+        `;
+      } else if (companionSubTab === "six") {
+        body = `
+          <article class="m3-card">
+            <h2 style="margin:0 0 4px;font-size:1.12rem;font-weight:700;">The Six Key Verses in the Old Testament</h2>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">By Mark Roberts • How the Bible Tells One Unified Story</div>
+            <div class="companion-prose">
+              <p>The Bible is not a random collection of disconnected stories—it is one unified story with a beginning, middle, and end. These six Old Testament milestones illuminate the storyline so you always know where you are and where the story is going.</p>
+            </div>
+          </article>
+
+          ${SIX_KEY_PASSAGES.map(m => {
+            const url = buildPassageUrl(m.ref, tool, translation, false);
+            return `
+              <article class="m3-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                  <span class="milestone-badge" style="cursor:default;">★ Milestone ${m.num} of 6</span>
+                  <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">Week ${m.dayId.split("-")[0]}, Day ${m.dayId.split("-")[1]}</span>
+                </div>
+                <h3 class="font-scripture" style="margin:4px 0 8px;font-size:1.22rem;font-weight:600;">${m.ref} — ${m.title}</h3>
+                <div class="companion-prose" style="margin-bottom:14px;"><p>${m.body}</p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${!paperMode ? `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="m3-btn m3-btn-sm m3-btn-tonal">Read ${m.ref} (${translation}) ↗</a>` : ""}
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="openDayFromSchedule(${indexFromDayId(m.dayId)})">Jump to Day in Schedule</button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        `;
+      } else if (companionSubTab === "path") {
+        body = `
+          <article class="m3-card">
+            <h2 style="margin:0 0 4px;font-size:1.12rem;font-weight:700;">The P.A.T.H. Tool to Better Bible Application</h2>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">By Mark Roberts • James 1:22 • Hebrews 4:12 • Psalm 1:2</div>
+            <div class="companion-prose" style="margin-bottom:16px;">
+              <p>Leave a few minutes at the end of your reading to meditate—carefully turning over what you read so Scripture transforms your heart and life. Use each letter of <strong>P.A.T.H.</strong> to guide your reflection:</p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+              ${PATH_LETTERS.map(item => `
+                <div class="m3-card-tonal" style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:36px;height:36px;border-radius:12px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;flex-shrink:0;">${item.letter}</div>
+                  <div>
+                    <div style="font-weight:700;font-size:0.95rem;">${item.title}</div>
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;line-height:1.45;">${item.prompt}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <button type="button" class="m3-btn m3-btn-primary m3-btn-full" onclick="todayNoteMode='path'; switchTab('today');">
+              Open Today's P.A.T.H. Journal
+            </button>
+          </article>
+        `;
+      } else {
+        const hp = state.habitPlan;
+        body = `
+          <article class="m3-card">
+            <h2 style="margin:0 0 4px;font-size:1.12rem;font-weight:700;">How to Stay with Bible Reading All Year</h2>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;">5 Practical Keys by Mark Roberts</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${FIVE_KEYS.map(k => `
+                <div class="m3-card-tonal">
+                  <div style="font-weight:700;font-size:0.94rem;color:var(--primary);">${k.num}. ${k.title}</div>
+                  <div style="font-size:0.83rem;color:var(--text);margin-top:5px;line-height:1.5;">${k.body}</div>
+                  <div class="font-scripture" style="font-size:0.84rem;font-style:italic;color:var(--text-muted);margin-top:6px;">${k.verse}</div>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+
+          <article class="m3-card">
+            <h3 style="margin:0 0 4px;font-size:1.05rem;font-weight:700;">My Reading Habit Plan</h3>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--text-muted);">Commit to your enjoyment pairing, primary time/place, and backup plan (syncs with Reminder settings).</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">ENJOYMENT PAIRING</label>
+                <input type="text" class="m3-input" placeholder="e.g., Morning coffee on the porch" value="${escapeHtml(hp.enjoyment)}" oninput="updateHabitPlan('enjoyment', this.value)" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">PRIMARY TIME</label>
+                  <input type="time" class="m3-input" value="${hp.primaryTime}" onchange="updateHabitPlan('primaryTime', this.value)" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">PRIMARY PLACE</label>
+                  <input type="text" class="m3-input" placeholder="e.g., Kitchen table" value="${escapeHtml(hp.primaryPlace)}" oninput="updateHabitPlan('primaryPlace', this.value)" />
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">BACKUP TIME</label>
+                  <input type="time" class="m3-input" value="${hp.backupTime}" onchange="updateHabitPlan('backupTime', this.value)" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">BACKUP PLACE</label>
+                  <input type="text" class="m3-input" placeholder="e.g., Living room chair" value="${escapeHtml(hp.backupPlace)}" oninput="updateHabitPlan('backupPlace', this.value)" />
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      container.innerHTML = pills + body;
+    }
+
+    function updateHabitPlan(key, val) {
+      state.habitPlan[key] = val;
+      if (key === "primaryTime") state.settings.reminderTime = val;
+      if (key === "backupTime") state.settings.backupReminderTime = val;
+      saveState();
+    }
+
+    /* =========================================================================
+       12. TAB 4: PROGRESS, 52-WEEK REGISTER & OFFLINE CATCH-UP PLANNER
+       ========================================================================= */
+    function renderProgress() {
+      const container = document.getElementById("tab-progress");
+      if (!container) return;
+      const completedCount = Object.keys(state.completedDays).length;
+      const pct = Math.round((completedCount / 260) * 100);
+      const consistency = getConsistencyMetrics();
+      const chapters = estimateChaptersRead();
+      const status = getScheduleStatus();
+      const actualBehind = status.behindCount;
+      const behind = simDaysBehind !== null ? simDaysBehind : (actualBehind > 0 ? actualBehind : 5);
+      const today = new Date();
+
+      const weekendWeeks = Math.ceil(behind / 2);
+      const weekendFinish = addDays(today, weekendWeeks * 7);
+      const doubleFinish = addDays(today, Math.ceil(behind / 5) * 7);
+      const currentEnd = addDays(parseLocalDate(state.settings.startDate), 51 * 7 + 4);
+      const shiftedEnd = addDays(currentEnd, Math.ceil(behind / 5) * 7);
+
+      let completedWeeks = 0;
+      let registerCells = "";
+      for (let w = 1; w <= 52; w++) {
+        let wDone = 0;
+        for (let d = 1; d <= 5; d++) if (state.completedDays[`${w}-${d}`]) wDone++;
+        if (wDone === 5) completedWeeks++;
+        const cellClass = wDone === 5 ? "done" : (wDone > 0 ? "partial" : "");
+        registerCells += `
+          <div class="register-cell ${cellClass}" onclick="jumpToWeek(${w})" title="Week ${w} (${getWeekDateRange(w)})">
+            <div style="font-size:0.78rem;font-weight:700;">W${w} ${wDone === 5 ? "✓" : ""}</div>
+            <div style="font-size:0.64rem;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${getWeekDateRange(w)}</div>
+            <div class="register-bar"><div class="register-bar-fill" style="width:${(wDone / 5) * 100}%;"></div></div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+          <div class="m3-card" style="padding:16px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">OVERALL PROGRESS</div>
+            <div style="font-size:1.75rem;font-weight:700;margin-top:4px;color:var(--primary);">${pct}%</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${completedCount} / 260 days</div>
+            <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+          <div class="m3-card" style="padding:16px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">WEEKS COMPLETED</div>
+            <div style="font-size:1.75rem;font-weight:700;margin-top:4px;color:var(--tertiary);">${completedWeeks} <span style="font-size:1rem;color:var(--text-muted);font-weight:500;">/ 52</span></div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">5 readings per week</div>
+          </div>
+          <div class="m3-card" style="padding:16px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">CONSISTENCY</div>
+            <div style="font-size:1.45rem;font-weight:700;margin-top:4px;">${consistency.streak} <span style="font-size:0.86rem;font-weight:500;color:var(--text-muted);">day streak</span></div>
+            <div style="font-size:0.74rem;margin-top:4px;color:${consistency.missedTwoInARow ? "var(--accent)" : "var(--tertiary)"};font-weight:600;">
+              ${consistency.daysSinceLast === null ? "Ready to begin!" : (consistency.missedTwoInARow ? "Rule #3: Don't miss two in a row!" : "Never Miss Two Days: Active ✓")}
+            </div>
+          </div>
+          <div class="m3-card" style="padding:16px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">CHAPTERS READ</div>
+            <div style="font-size:1.45rem;font-weight:700;margin-top:4px;">${chapters} <span style="font-size:0.86rem;font-weight:500;color:var(--text-muted);">/ 1,189</span></div>
+            <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Full Bible Track</div>
+          </div>
+        </div>
+
+        <article class="m3-card">
+          <div style="margin-bottom:14px;">
+            <div style="font-weight:700;font-size:1.05rem;">52-Week Progress Register</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Tap any week to open its 5 readings in Schedule.</div>
+          </div>
+          <div class="register-grid">${registerCells}</div>
+        </article>
+
+        <article class="m3-card">
+          <h2 style="margin:0 0 6px;font-size:1.1rem;font-weight:700;">Offline Catch-Up Planner</h2>
+          <p style="margin:0 0 14px;font-size:0.84rem;color:var(--text-muted);line-height:1.5;">
+            ${actualBehind > 0
+              ? `You are currently <strong>${actualBehind} reading${actualBehind === 1 ? "" : "s"}</strong> behind schedule. Choose a realistic recovery pace below.`
+              : `You are currently on track! Use the simulator slider below to test recovery plans before 2027 begins.`
+            }
+          </p>
+
+          <div class="m3-card-tonal" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:8px;">
+              <span>Days Behind Simulator</span>
+              <span style="color:var(--primary);">${behind} reading${behind === 1 ? "" : "s"} behind</span>
+            </div>
+            <input type="range" min="1" max="30" value="${behind}" style="width:100%;accent-color:var(--primary);" oninput="simDaysBehind = parseInt(this.value, 10); renderProgress();" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="m3-card-tonal">
+              <div style="font-weight:700;font-size:0.92rem;">1. Weekend Catch-Up (Gentlest)</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Read 1 reading per day using Saturdays & Sundays until caught up (~${weekendWeeks} weekend${weekendWeeks === 1 ? "" : "s"}, by ${formatShortDate(weekendFinish)}).</div>
+            </div>
+            <div class="m3-card-tonal">
+              <div style="font-weight:700;font-size:0.92rem;">2. Gentle Double-Up (Fastest)</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Read 2 readings on your next ${behind} reading day${behind === 1 ? "" : "s"} while keeping weekends free (caught up by ~${formatShortDate(doubleFinish)}).</div>
+            </div>
+            <div class="m3-card-tonal" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:190px;">
+                <div style="font-weight:700;font-size:0.92rem;">3. Fresh Start Reset</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Shift your start date so your next unread reading aligns with today (new finish: ${formatShortDate(shiftedEnd)}, ${shiftedEnd.getFullYear()}).</div>
+              </div>
+              <button type="button" class="m3-btn m3-btn-sm m3-btn-primary" onclick="applyGracefulReset()">Align to Today</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function applyGracefulReset() {
+      const nextIdx = getNextUnreadIndex();
+      const today = new Date();
+      const newStart = addDays(today, -(Math.floor(nextIdx / 5) * 7 + (nextIdx % 5)));
+      state.settings.startDate = `${newStart.getFullYear()}-${String(newStart.getMonth() + 1).padStart(2, "0")}-${String(newStart.getDate()).padStart(2, "0")}`;
+      saveState();
+      showSnackbar("Schedule aligned with today!");
+      renderCurrentTab();
+    }
+
+    /* =========================================================================
+       13. TAB 5: SETTINGS (WITH COLLAPSIBLE ADVANCED SETTINGS AT BOTTOM)
+       ========================================================================= */
+    const LINK_STYLE_OPTIONS = [
+      {
+        id: "smart",
+        title: "Smart Fit (Recommended)",
+        desc: "Uses a single combined link on Bible Gateway, or individual passage links on apps like YouVersion and Logos that work best one passage at a time."
+      },
+      {
+        id: "individual",
+        title: "Individual Passage Links",
+        desc: "Shows a separate Read button beside every passage so you can spread readings through the day."
+      },
+      {
+        id: "combined",
+        title: "Combined Full-Day Link",
+        desc: "Adds one 'Read Full Day' button that loads all of the day's passages together on Bible Gateway."
+      }
+    ];
+
+    function renderSettings() {
+      const container = document.getElementById("tab-settings");
+      if (!container) return;
+      const s = state.settings;
+
+      container.innerHTML = `
+        <!-- 1. Reading & Links -->
+        <article class="m3-card">
+          <h2 style="margin:0 0 14px;font-size:1.06rem;font-weight:700;">Reading & Links</h2>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-weight:600;font-size:0.94rem;">Paper Bible Mode</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Hides all external Bible links for reading in a print Bible.</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" ${s.paperMode ? "checked" : ""} onchange="updateSetting('paperMode', this.checked)" />
+              <span class="m3-switch-track"></span>
+            </label>
+          </div>
+
+          <div class="${s.paperMode ? "hidden" : ""}" style="margin-top:16px;display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">DEFAULT TRANSLATION</label>
+              <select class="m3-select" onchange="updateSetting('translation', this.value)">
+                ${Object.entries(TRANSLATIONS).map(([k, v]) => `<option value="${k}" ${s.translation === k ? "selected" : ""}>${v.name}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">BIBLE APP / WEBSITE</label>
+              <select class="m3-select" onchange="updateSetting('tool', this.value)">
+                ${Object.entries(TOOLS).map(([k, v]) => `<option value="${k}" ${s.tool === k ? "selected" : ""}>${v.name}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">LINK STYLE</label>
+              <div class="option-card-grid">
+                ${LINK_STYLE_OPTIONS.map(opt => `
+                  <button type="button" class="option-card ${s.linkStyle === opt.id ? "active" : ""}" onclick="updateSetting('linkStyle', '${opt.id}')">
+                    <div class="option-radio"></div>
+                    <div>
+                      <div class="option-title">${opt.title}</div>
+                      <div class="option-desc">${opt.desc}</div>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Schedule & Reminders -->
+        <article class="m3-card">
+          <h2 style="margin:0 0 14px;font-size:1.06rem;font-weight:700;">Schedule & Reminders</h2>
+          <div style="margin-bottom:14px;">
+            <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">PLAN START DATE (MONDAY)</label>
+            <input type="date" class="m3-input" value="${s.startDate}" onchange="updateSetting('startDate', this.value)" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-weight:600;font-size:0.94rem;">Daily Reading Reminder</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Export a recurring Mon–Fri reminder to your phone calendar.</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" ${s.reminderEnabled ? "checked" : ""} onchange="updateSetting('reminderEnabled', this.checked)" />
+              <span class="m3-switch-track"></span>
+            </label>
+          </div>
+          <div class="${s.reminderEnabled ? "" : "hidden"}" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="display:block;font-size:0.74rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">PRIMARY TIME</label>
+                <input type="time" class="m3-input" value="${s.reminderTime}" onchange="updateSetting('reminderTime', this.value); state.habitPlan.primaryTime=this.value; saveState();" />
+              </div>
+              <div>
+                <label style="display:block;font-size:0.74rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">BACKUP TIME</label>
+                <input type="time" class="m3-input" value="${s.backupReminderTime}" onchange="updateSetting('backupReminderTime', this.value); state.habitPlan.backupTime=this.value; saveState();" />
+              </div>
+            </div>
+            <button type="button" class="m3-btn m3-btn-sm m3-btn-tonal m3-btn-full" onclick="downloadReminderICS()">Download Recurring Calendar Reminder (.ics)</button>
+          </div>
+        </article>
+
+        <!-- 3. Appearance & Splash Screen -->
+        <article class="m3-card">
+          <h2 style="margin:0 0 12px;font-size:1.06rem;font-weight:700;">Appearance</h2>
+          <div class="segmented">
+            <button type="button" class="${s.theme === "auto" ? "active" : ""}" onclick="updateSetting('theme', 'auto')">Auto (System)</button>
+            <button type="button" class="${s.theme === "light" ? "active" : ""}" onclick="updateSetting('theme', 'light')">Light</button>
+            <button type="button" class="${s.theme === "dark" ? "active" : ""}" onclick="updateSetting('theme', 'dark')">Dark</button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--outline);">
+            <div>
+              <div style="font-weight:600;font-size:0.94rem;">Launch Splash Screen</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Appears on your first open each day and on hard refreshes, while staying out of the way when switching between Bible apps.</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" ${s.splashEnabled ? "checked" : ""} onchange="updateSetting('splashEnabled', this.checked)" />
+              <span class="m3-switch-track"></span>
+            </label>
+          </div>
+
+          <button type="button" class="m3-btn m3-btn-sm m3-btn-tonal m3-btn-full" style="margin-top:12px;" onclick="window.showSplashScreen && window.showSplashScreen(true)">
+            Preview Splash Screen
+          </button>
+        </article>
+
+        <!-- 4. Backup & Restore -->
+        <article class="m3-card">
+          <h2 style="margin:0 0 6px;font-size:1.06rem;font-weight:700;">Backup & Restore</h2>
+          <p style="margin:0 0 14px;font-size:0.82rem;color:var(--text-muted);">Back up all checkmarks, P.A.T.H. journal entries, notes, and habit settings to Google Drive or local storage.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="m3-btn m3-btn-primary m3-btn-full" onclick="shareBackupToCloud()">Share Backup to Cloud / Drive</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button type="button" class="m3-btn m3-btn-sm m3-btn-tonal" onclick="downloadLocalBackup()">Save Backup (.json)</button>
+              <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="document.getElementById('restore-file-input').click()">Restore (.json)</button>
+            </div>
+            <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined m3-btn-full" onclick="exportAllNotes()">Export All Journal Notes (.txt)</button>
+          </div>
+        </article>
+
+        <!-- 5. Advanced Settings (Collapsible, Collapsed by Default) -->
+        <article class="m3-card" style="padding:16px 20px;">
+          <button
+            type="button"
+            onclick="showAdvancedSettings = !showAdvancedSettings; renderSettings();"
+            style="width:100%;border:none;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:0;font-family:inherit;text-align:left;"
+          >
+            <div>
+              <div style="font-weight:700;font-size:1.05rem;">Advanced Settings</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Reader's Companion PDF cache, GitHub Pages → Android APK kit, and data reset</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transform:rotate(${showAdvancedSettings ? "180deg" : "0deg"});transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          ${showAdvancedSettings ? `
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:18px;">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                  <div style="font-weight:700;font-size:0.94rem;">Reader's Companion Offline Cache</div>
+                  <span class="status-pill ${companionCache.loaded ? "status-ontrack" : "status-upcoming"}" style="font-size:0.7rem;">
+                    ${companionCache.loaded ? "Full 175-Page PDF Loaded" : "Built-in Summaries"}
+                  </span>
+                </div>
+                <p style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted);line-height:1.45;">
+                  Import the full 175-page PDF once, then optionally export <code>companion-data.json</code> into your GitHub repo so every device auto-loads it automatically.
+                </p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-tonal" onclick="document.getElementById('companion-pdf-input').click()">Import Full PDF</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="document.getElementById('companion-json-input').click()">Import JSON</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="exportCompanionJson()">Export JSON</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="clearCompanionCache()">Clear PDF Cache</button>
+                </div>
+              </div>
+
+              <div style="padding-top:14px;border-top:1px solid var(--outline);">
+                <div style="font-weight:700;font-size:0.94rem;margin-bottom:6px;">GitHub Pages → Android APK Kit</div>
+                <p style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted);line-height:1.5;">
+                  1. Upload <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the PNG icons below to your GitHub Pages repo.<br/>
+                  2. Enable GitHub Pages in repo Settings for a crisp native Chrome PWA splash screen.<br/>
+                  3. Paste your live URL into <strong>PWABuilder.com</strong> to package a signed Android <code>.apk</code>.
+                </p>
+                ${deferredInstallPrompt ? `<button type="button" class="m3-btn m3-btn-sm m3-btn-tertiary m3-btn-full" style="margin-bottom:8px;" onclick="triggerInstallPrompt()">Install 5 Days Web App</button>` : ""}
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-tonal" onclick="downloadManifestJson()">manifest.json</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="downloadServiceWorkerJs()">sw.js</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="downloadLogoSvg()">icon.svg</button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="downloadPngIcon(192, false, 'icon-192.png')">Download icon-192.png</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="downloadPngIcon(512, false, 'icon-512.png')">Download icon-512.png</button>
+                  <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="downloadPngIcon(512, true, 'icon-maskable-512.png')">Download icon-maskable-512.png (Adaptive / Splash)</button>
+                </div>
+              </div>
+
+              <div style="padding-top:14px;border-top:1px solid var(--outline);">
+                <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;">Reset All Reading Progress</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Clears all checkmarks and journal notes on this device. Export a backup first if you want to keep them.</div>
+                <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined m3-btn-full" style="color:var(--accent);border-color:var(--accent);" onclick="confirmResetAllData()">Reset All Progress & Notes</button>
+              </div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    function updateSetting(key, value) {
+      state.settings[key] = value;
+      saveState();
+      if (key === "theme") applyTheme();
+      renderSettings();
+      showSnackbar("Setting saved");
+    }
+
+    function confirmResetAllData() {
+      openModal(`
+        <h2 style="margin:0 0 10px;font-size:1.15rem;font-weight:700;">Reset All Progress?</h2>
+        <p style="margin:0 0 18px;font-size:0.88rem;color:var(--text-muted);">
+          This will permanently erase all checkmarks, P.A.T.H. journal entries, and notes stored on this device. Your settings will remain intact.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="closeModal()">Cancel</button>
+          <button type="button" class="m3-btn m3-btn-sm m3-btn-primary" id="confirm-reset-btn">Yes, Reset Data</button>
+        </div>
+      `);
+      document.getElementById("confirm-reset-btn").onclick = () => {
+        state.completedDays = {};
+        state.checkedPassages = {};
+        state.notes = {};
+        state.pathNotes = {};
+        saveState();
+        viewingIndex = 0;
+        closeModal();
+        renderCurrentTab();
+        showSnackbar("Progress and notes cleared");
+      };
+    }
+
+    /* =========================================================================
+       14. REMINDERS, BACKUP, RESTORE & PWA KIT DOWNLOADS
+       ========================================================================= */
+    function downloadReminderICS() {
+      const timeParts = (state.settings.reminderTime || "06:30").split(":");
+      const hh = timeParts[0] || "06";
+      const mm = timeParts[1] || "30";
+      const startIso = (state.settings.startDate || "2027-01-04").replace(/-/g, "");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//5 Days Bible Reading//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${startIso}T${hh}${mm}00`,
+        "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+        "SUMMARY:5 Days — Daily Bible Reading",
+        "DESCRIPTION:Time for today's Five Day Bible Reading Program passages.",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:5 Days Bible Reading Reminder",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      downloadTextFile(ics, "5-days-bible-reminder.ics", "text/calendar");
+      showSnackbar("Calendar reminder (.ics) downloaded!");
+    }
+
+    function getBackupJson() {
+      return JSON.stringify({ app: "5 Days", version: 2, exportedAt: new Date().toISOString(), data: state }, null, 2);
+    }
+
+    async function shareBackupToCloud() {
+      const json = getBackupJson();
+      const filename = `5-days-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      try {
+        const file = new File([json], filename, { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: "5 Days Bible Reading Backup", text: "My 5 Days progress & journal backup.", files: [file] });
+          showSnackbar("Backup shared!");
+          return;
+        }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      downloadLocalBackup();
+    }
+
+    function downloadLocalBackup() {
+      downloadTextFile(getBackupJson(), `5-days-backup-${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+      showSnackbar("Backup exported!");
+    }
+
+    function exportAllNotes() {
+      const allIds = Array.from(new Set(Object.keys(state.notes).concat(Object.keys(state.pathNotes))))
+        .filter(hasAnyNote)
+        .sort((a, b) => indexFromDayId(a) - indexFromDayId(b));
+      if (!allIds.length) { showSnackbar("No journal notes to export yet."); return; }
+
+      const lines = ["5 DAYS — BIBLE READING & P.A.T.H. JOURNAL", "==========================================", ""];
+      for (const id of allIds) {
+        const parts = id.split("-").map(Number);
+        lines.push(`Week ${parts[0]}, Day ${parts[1]} — ${READING_PLAN[parts[0] - 1][parts[1] - 1]}`);
+        const pn = state.pathNotes[id];
+        if (pn) {
+          if (pn.p && pn.p.trim()) lines.push(`  P (Praise): ${pn.p.trim()}`);
+          if (pn.a && pn.a.trim()) lines.push(`  A (Admonish): ${pn.a.trim()}`);
+          if (pn.t && pn.t.trim()) lines.push(`  T (Trust): ${pn.t.trim()}`);
+          if (pn.h && pn.h.trim()) lines.push(`  H (Hope): ${pn.h.trim()}`);
+        }
+        if (state.notes[id] && state.notes[id].trim()) lines.push(`  Note: ${state.notes[id].trim()}`);
+        lines.push("");
+      }
+      downloadTextFile(lines.join("\n"), `5-days-journal-${new Date().toISOString().slice(0, 10)}.txt`, "text/plain");
+      showSnackbar(`Exported ${allIds.length} journal entr${allIds.length === 1 ? "y" : "ies"}!`);
+    }
+
+    const RAW_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="118" fill="#6E472B"/>
+  <path d="M96 140c0-18 14-32 32-32h94c19 0 34 12 34 32v244c-12-12-28-18-48-18h-80c-18 0-32-14-32-32V140z" fill="#FBF8F3"/>
+  <path d="M416 140c0-18-14-32-32-32h-94c-19 0-34 12-34 32v244c12-12 28-18 48-18h80c18 0 32-14 32-32V140z" fill="#F3EDE3"/>
+  <path d="M332 108h42v122l-21-18-21 18V108z" fill="#4F6352"/>
+  <text x="176" y="296" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="168" fill="#6E472B">5</text>
+  <rect x="288" y="262" width="92" height="14" rx="7" fill="#A66A2C" fill-opacity="0.75"/>
+  <rect x="288" y="296" width="72" height="14" rx="7" fill="#6E472B" fill-opacity="0.45"/>
+</svg>`;
+
+    function downloadLogoSvg() {
+      downloadTextFile(RAW_LOGO_SVG, "icon.svg", "image/svg+xml");
+      showSnackbar("icon.svg downloaded!");
+    }
+
+    function downloadPngIcon(size, isMaskable, filename) {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        if (isMaskable) {
+          ctx.fillStyle = "#6E472B";
+          ctx.fillRect(0, 0, size, size);
+        }
+
+        const svgBlob = new Blob([RAW_LOGO_SVG], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          if (isMaskable) {
+            const inset = Math.round(size * 0.12);
+            const drawSize = size - inset * 2;
+            ctx.drawImage(img, inset, inset, drawSize, drawSize);
+          } else {
+            ctx.drawImage(img, 0, 0, size, size);
+          }
+          URL.revokeObjectURL(url);
+          canvas.toBlob((blob) => {
+            if (!blob) { showSnackbar("Could not generate PNG."); return; }
+            const pngUrl = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = pngUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+            showSnackbar(`${filename} downloaded!`);
+          }, "image/png");
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showSnackbar("Could not render icon PNG.");
+        };
+        img.src = url;
+      } catch (e) {
+        showSnackbar("Could not generate PNG icon.");
+      }
+    }
+
+    function downloadManifestJson() {
+      const manifest = {
+        name: "5 Days",
+        short_name: "5 Days",
+        description: "Five Day Bible Reading Program tracker with smart Bible links, Reader's Companion, and P.A.T.H. journal.",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#FBF8F3",
+        theme_color: "#6E472B",
+        orientation: "portrait",
+        icons: [
+          { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "./icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ]
+      };
+      downloadTextFile(JSON.stringify(manifest, null, 2), "manifest.json", "application/manifest+json");
+      showSnackbar("manifest.json downloaded!");
+    }
+
+    function downloadServiceWorkerJs() {
+      const sw = `const CACHE_NAME = 'five-days-v5';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request))); });`;
+      downloadTextFile(sw, "sw.js", "application/javascript");
+      showSnackbar("sw.js downloaded!");
+    }
+
+    function downloadTextFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       15. NAVIGATION, ERROR GUARD & GUARANTEED BOOT
+       ========================================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      renderCurrentTab();
+      try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    function renderCurrentTab() {
+      try {
+        if (activeTab === "today") renderToday();
+        else if (activeTab === "schedule") renderSchedule();
+        else if (activeTab === "companion") renderCompanion();
+        else if (activeTab === "progress") renderProgress();
+        else if (activeTab === "settings") renderSettings();
+      } catch (err) {
+        const main = document.getElementById("appMain");
+        if (main) {
+          main.innerHTML = `<div class="m3-card"><h2 style="margin:0 0 8px;">Display Error</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">${escapeHtml(err && err.message ? err.message : String(err))}</p></div>`;
+        }
+      }
+    }
+
+    function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+        if (activeTab === "settings") renderSettings();
+      });
+    }
+
+    function init() {
+      try {
+        document.querySelectorAll(".nav-tab").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        const quickThemeBtn = document.getElementById("quick-theme-btn");
+        if (quickThemeBtn) {
+          quickThemeBtn.addEventListener("click", () => {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            state.settings.theme = isDark ? "light" : "dark";
+            saveState();
+            applyTheme();
+            if (activeTab === "settings") renderSettings();
+          });
+        }
+
+        const modalBackdrop = document.getElementById("modal-backdrop");
+        if (modalBackdrop) {
+          modalBackdrop.addEventListener("click", (e) => {
+            if (e.target === modalBackdrop) closeModal();
+          });
+        }
+
+        const restoreInput = document.getElementById("restore-file-input");
+        if (restoreInput) {
+          restoreInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(reader.result);
+                const incoming = parsed.data || parsed;
+                if (!incoming.completedDays || !incoming.settings) throw new Error("Invalid format");
+                const daysCount = Object.keys(incoming.completedDays).length;
+                openModal(`
+                  <h2 style="margin:0 0 10px;font-size:1.15rem;font-weight:700;">Restore Backup?</h2>
+                  <p style="margin:0 0 18px;font-size:0.88rem;color:var(--text-muted);">
+                    Found <strong>${daysCount} completed days</strong>. Restoring will replace your current progress on this device.
+                  </p>
+                  <div style="display:flex;gap:10px;justify-content:flex-end;">
+                    <button type="button" class="m3-btn m3-btn-sm m3-btn-outlined" onclick="closeModal()">Cancel</button>
+                    <button type="button" class="m3-btn m3-btn-sm m3-btn-primary" id="confirm-restore-btn">Restore Now</button>
+                  </div>
+                `);
+                document.getElementById("confirm-restore-btn").onclick = () => {
+                  state = {
+                    completedDays: incoming.completedDays || {},
+                    checkedPassages: incoming.checkedPassages || {},
+                    notes: incoming.notes || {},
+                    pathNotes: incoming.pathNotes || {},
+                    habitPlan: Object.assign({}, DEFAULT_STATE.habitPlan, incoming.habitPlan || {}),
+                    settings: Object.assign({}, DEFAULT_STATE.settings, incoming.settings || {})
+                  };
+                  saveState();
+                  applyTheme();
+                  viewingIndex = getNextUnreadIndex();
+                  closeModal();
+                  renderCurrentTab();
+                  showSnackbar("Backup restored!");
+                };
+              } catch (err) { showSnackbar("Invalid backup file."); }
+              e.target.value = "";
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        const pdfInput = document.getElementById("companion-pdf-input");
+        if (pdfInput) {
+          pdfInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) handleCompanionPdfUpload(file);
+            e.target.value = "";
+          });
+        }
+
+        const jsonInput = document.getElementById("companion-json-input");
+        if (jsonInput) {
+          jsonInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+              try {
+                const json = JSON.parse(reader.result);
+                if (!json.otByDay && !json.psalms && !json.ntChapters) throw new Error("Invalid file");
+                await saveCompanionCache({
+                  loaded: true,
+                  otByDay: json.otByDay || {},
+                  psalms: json.psalms || {},
+                  ntChapters: json.ntChapters || {},
+                  importedAt: json.importedAt || new Date().toISOString()
+                });
+                renderCurrentTab();
+                showSnackbar("companion-data.json loaded offline!");
+              } catch (err) { showSnackbar("Invalid companion JSON file."); }
+              e.target.value = "";
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (activeTab === "settings") renderSettings();
+        });
+
+        // Track external Bible link taps so returning from reading never triggers the splash screen
+        document.addEventListener("click", (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('a[target="_blank"]') : null;
+          if (link) {
+            safeStorageSet("fiveDays_lastLinkClickTs", String(Date.now()));
+          }
+        });
+
+        try {
+          if ("serviceWorker" in navigator && location.protocol && location.protocol.startsWith("http")) {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          }
+        } catch (e) {}
+
+        applyTheme();
+        renderCurrentTab();
+        loadCompanionCache().then((loaded) => { if (loaded) renderCurrentTab(); }).catch(() => {});
+      } catch (err) {
+        const main = document.getElementById("appMain");
+        if (main) {
+          main.innerHTML = `<div class="m3-card"><h2 style="margin:0 0 8px;">Unable to Start 5 Days</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">${escapeHtml(err && err.message ? err.message : String(err))}</p></div>`;
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
