@@ -1390,7 +1390,8 @@
             startDate: '2027-01-04',
             reminderEnabled: false,
             reminderTime: '06:30',
-            reflectionMode: 'path'
+            reflectionMode: 'path',
+            catchupPlan: ''
           }
         };
       }
@@ -1434,7 +1435,8 @@
         compWeek: 1,
         compDay: 1,
         compSearch: '',
-        catchupBehindSim: 0
+        catchupBehindSim: 0,
+        catchupOption: 1
       };
 
       // Helper utilities
@@ -2088,19 +2090,34 @@
         }
         var opt1Weeks = Math.ceil(behind / 2);
         var nextU = findNextUnread();
-        return '<div class="mt-12">' +
-          '<div class="option-card active mb-8" style="cursor:default">' +
+        var sel = ui.catchupOption || 1;
+        var shiftDays = Math.ceil(behind * 7 / 5);
+        var actionHtml = '';
+        if (sel === 1) {
+          actionHtml = '<p class="small muted" style="margin:0">Your plan: read one reading every day, using both buffer days, for about ' + opt1Weeks + ' ' + (opt1Weeks === 1 ? 'week' : 'weeks') + '. No doubling up.</p>';
+        } else if (sel === 2) {
+          actionHtml = '<p class="small muted" style="margin:0">Your plan: two readings a day (morning + evening) for ' + behind + ' ' + (behind === 1 ? 'day' : 'days') + ', then back to five days a week.</p>';
+        } else {
+          actionHtml = '<p class="small muted mb-8" style="margin-top:0">Your plan: let the missed days go and read with the schedule from today — or shift your start date forward ' + shiftDays + ' days so nothing is skipped.</p>' +
+            '<div class="row">' +
+              '<button class="btn btn-tonal btn-sm" type="button" data-catchup-action="jump">Jump to Today’s Reading</button>' +
+              '<button class="btn btn-outline btn-sm" type="button" data-catchup-action="shift">Shift Start Date +' + shiftDays + 'd</button>' +
+            '</div>';
+        }
+        return '<div class="mt-12" role="radiogroup" aria-label="Catch-up options">' +
+          '<button type="button" role="radio" aria-checked="' + (sel === 1) + '" class="option-card ' + (sel === 1 ? 'active' : '') + ' mb-8" data-catchup-option="1" style="width:100%;text-align:left">' +
             '<div class="option-card-title">Option 1: Use Your 2 Built-In Catch-Up Days (Recommended)</div>' +
             '<div class="option-card-desc">Read 7 days per week (1 reading per day) instead of 5. You will erase ' + behind + ' missed ' + (behind === 1 ? 'day' : 'days') + ' in <strong>' + opt1Weeks + ' ' + (opt1Weeks === 1 ? 'week' : 'weeks') + '</strong> without doubling up on any single day.</div>' +
-          '</div>' +
-          '<div class="option-card mb-8" style="cursor:default">' +
+          '</button>' +
+          '<button type="button" role="radio" aria-checked="' + (sel === 2) + '" class="option-card ' + (sel === 2 ? 'active' : '') + ' mb-8" data-catchup-option="2" style="width:100%;text-align:left">' +
             '<div class="option-card-title">Option 2: Morning + Evening Double-Up</div>' +
             '<div class="option-card-desc">Do 2 readings per day (Old Testament in the morning, New Testament and Psalm in the evening) to catch up in <strong>' + behind + ' ' + (behind === 1 ? 'day' : 'days') + '</strong>.</div>' +
-          '</div>' +
-          '<div class="option-card" style="cursor:default">' +
+          '</button>' +
+          '<button type="button" role="radio" aria-checked="' + (sel === 3) + '" class="option-card ' + (sel === 3 ? 'active' : '') + ' mb-8" data-catchup-option="3" style="width:100%;text-align:left">' +
             '<div class="option-card-title">Option 3: Grace Reset (Mark Roberts Rule)</div>' +
-            '<div class="option-card-desc">Jump straight to today’s scheduled reading and keep moving forward, or shift your plan Start Date forward by ' + Math.ceil(behind * 7 / 5) + ' days in Settings. Next unread is Week ' + nextU.w + ', Day ' + nextU.d + '.</div>' +
-          '</div>' +
+            '<div class="option-card-desc">Jump straight to today’s scheduled reading and keep moving forward, or shift your plan Start Date forward by ' + shiftDays + ' days. Next unread is Week ' + nextU.w + ', Day ' + nextU.d + '.</div>' +
+          '</button>' +
+          '<div class="mt-8">' + actionHtml + '</div>' +
         '</div>';
       }
 
@@ -2833,6 +2850,42 @@
           var box = document.getElementById('catchupOptions');
           if (box) box.innerHTML = catchupOptionsHtml(behindNow);
         });
+        var catchupBox = document.getElementById('catchupOptions');
+        if (catchupBox) catchupBox.addEventListener('click', function (e) {
+          var optBtn = e.target.closest ? e.target.closest('[data-catchup-option]') : null;
+          var actBtn = e.target.closest ? e.target.closest('[data-catchup-action]') : null;
+          if (optBtn) {
+            ui.catchupOption = Number(optBtn.getAttribute('data-catchup-option'));
+            state.settings.catchupPlan = 'option' + ui.catchupOption;
+            saveState();
+            var paceNow = getSchedulePaceInfo();
+            var actual = paceNow.started && paceNow.delta < 0 ? Math.abs(paceNow.delta) : 0;
+            var behindNow = ui.catchupBehindSim > 0 ? ui.catchupBehindSim : actual;
+            catchupBox.innerHTML = catchupOptionsHtml(behindNow);
+            return;
+          }
+          if (!actBtn) return;
+          var action = actBtn.getAttribute('data-catchup-action');
+          if (action === 'jump') {
+            var pace = getSchedulePaceInfo();
+            var expected = Math.max(1, Math.min(260, pace.expectedDays || 1));
+            jumpToDay(Math.floor((expected - 1) / 5) + 1, ((expected - 1) % 5) + 1);
+          } else if (action === 'shift') {
+            var pace2 = getSchedulePaceInfo();
+            var actual2 = pace2.started && pace2.delta < 0 ? Math.abs(pace2.delta) : 0;
+            var behind2 = ui.catchupBehindSim > 0 ? ui.catchupBehindSim : actual2;
+            var days = Math.ceil(behind2 * 7 / 5);
+            if (!window.confirm('Shift your plan start date forward ' + days + ' days? Your checkmarks and journal stay as they are.')) return;
+            var start = parseStartDate();
+            start.setDate(start.getDate() + days);
+            var iso = start.getFullYear() + '-' + String(start.getMonth() + 1).padStart(2, '0') + '-' + String(start.getDate()).padStart(2, '0');
+            state.settings.startDate = iso;
+            ui.catchupBehindSim = 0;
+            saveState();
+            showToast('Start date shifted — you are back on schedule.');
+            render();
+          }
+        });
         var regBtns = main.querySelectorAll('[data-reg-week]');
         for (var rb = 0; rb < regBtns.length; rb++) {
           regBtns[rb].addEventListener('click', function () {
@@ -3153,6 +3206,10 @@
         var justSignedIn = parseAuthHash();
         if (justSignedIn) {
           setTimeout(function () { showToast('Signed in — syncing your progress and journal.'); }, 400);
+        }
+        if (state.settings.catchupPlan) {
+          var savedOpt = parseInt(String(state.settings.catchupPlan).replace('option', ''), 10);
+          if (savedOpt >= 1 && savedOpt <= 3) ui.catchupOption = savedOpt;
         }
         if (isStandaloneApp()) setTimeout(function () { gcEvent('standalone-launch'); }, 1500);
         if (syncSignedIn() || justSignedIn) setTimeout(function () { syncNow(justSignedIn); }, 600);
