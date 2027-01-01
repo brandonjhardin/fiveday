@@ -1,13 +1,13 @@
 {
-  "name": "5 Days - Bible Reading Plan",
-  "short_name": "5 Days",
-  "description": "Five Day Bible Reading Schedule with daily Reader's Companion notes, P.A.T.H. journal, and smart Bible tool links.",
+  "name": "Five Day Reading Plan",
+  "short_name": "Five Day",
+  "description": "The Five Day Reading Plan: read through the Bible five days a week, with daily Reader's Companion notes, a P.A.T.H. journal, and smart Bible tool links.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1E1510",
-  "theme_color": "#1E1510",
+  "background_color": "#16110E",
+  "theme_color": "#16110E",
   "categories": [
     "books",
     "lifestyle",

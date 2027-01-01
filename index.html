@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>5 Days - Bible Reading Plan</title>
-  <meta name="description" content="Five Day Bible Reading Schedule with daily Reader's Companion notes, P.A.T.H. journal, and smart Bible tool links.">
+  <title>Five Day Reading Plan</title>
+  <meta name="description" content="The Five Day Reading Plan: read through the Bible five days a week, with daily Reader's Companion notes, a P.A.T.H. journal, and smart Bible tool links.">
 
   <!-- PWA Manifest (relative path for GitHub Pages project sites) -->
   <link rel="manifest" href="./manifest.json">
 
   <!-- Theme & Status Bar Colors -->
   <meta name="theme-color" content="#FAF6F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1A130F" media="(prefers-color-scheme: dark)">
-  <meta id="dynamicThemeColor" name="theme-color" content="#1A130F">
+  <meta name="theme-color" content="#16110E" media="(prefers-color-scheme: dark)">
+  <meta id="dynamicThemeColor" name="theme-color" content="#16110E">
 
   <!-- Icons (Android, Desktop, Apple iOS Home Screen) -->
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-maskable-512.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="5 Days">
+  <meta name="apple-mobile-web-app-title" content="Five Day">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Apply saved theme BEFORE first paint to avoid flash -->
@@ -36,7 +36,7 @@
         var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var meta = document.getElementById('dynamicThemeColor');
-        if (meta) meta.setAttribute('content', dark ? '#1A130F' : '#FAF6F0');
+        if (meta) meta.setAttribute('content', dark ? '#16110E' : '#FAF6F0');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
@@ -61,9 +61,13 @@
       --success-soft: #E1F1E8;
       --danger: #B33A3A;
       --danger-soft: #FBE7E7;
-      --shadow: 0 2px 10px rgba(34, 24, 17, 0.06);
-      --radius: 18px;
-      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(34, 24, 17, 0.05), 0 8px 24px rgba(34, 24, 17, 0.06);
+      --shadow-lg: 0 4px 12px rgba(34, 24, 17, 0.08), 0 18px 44px rgba(34, 24, 17, 0.14);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --hero-a: #FFFDF8;
+      --hero-b: #F7EAD2;
+      --focus: rgba(140, 85, 35, 0.45);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       --font-serif: Georgia, "Times New Roman", serif;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -87,7 +91,11 @@
       --success-soft: #1E3328;
       --danger: #E57373;
       --danger-soft: #3B1E1E;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 4px 14px rgba(0, 0, 0, 0.4), 0 20px 48px rgba(0, 0, 0, 0.5);
+      --hero-a: #2A2018;
+      --hero-b: #1D150F;
+      --focus: rgba(215, 160, 91, 0.55);
     }
 
     * {
@@ -831,6 +839,263 @@
     }
     .stat-val { font-size: 20px; font-weight: 700; color: var(--accent); }
     .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ===== Visual refresh ===== */
+    body {
+      background-image: radial-gradient(1100px 520px at 50% -180px, var(--gold-soft), transparent 65%);
+      background-repeat: no-repeat;
+      padding-bottom: calc(116px + var(--safe-bottom));
+    }
+    .topbar {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom-color: color-mix(in srgb, var(--border) 65%, transparent);
+      padding: calc(12px + var(--safe-top)) 20px 12px;
+    }
+    .brand-logo { width: 40px; height: 40px; border-radius: 12px; box-shadow: var(--shadow); }
+    .brand-title { font-family: var(--font-serif); font-size: clamp(17px, 5.2vw, 20px); letter-spacing: -0.01em; white-space: nowrap; }
+    .brand-sub { font-size: 12.5px; }
+    .icon-btn { width: 44px; height: 44px; border-color: transparent; transition: transform 0.15s ease, background 0.15s ease; }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    main#appMain { padding: 20px 16px 32px; }
+    .card {
+      border-color: color-mix(in srgb, var(--border) 70%, transparent);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card-header { margin-bottom: 14px; }
+    .card-title { font-family: var(--font-serif); font-size: 19px; letter-spacing: -0.01em; }
+    .eyebrow { font-size: 11.5px; letter-spacing: 0.1em; }
+    .small { font-size: 14px; }
+    .xs { font-size: 12.5px; }
+    .pill { padding: 6px 12px; font-size: 12.5px; }
+
+    /* Today hero */
+    .card.hero {
+      background: linear-gradient(150deg, var(--hero-a), var(--hero-b));
+      border-color: color-mix(in srgb, var(--gold) 32%, var(--border));
+      padding: 26px 22px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card.hero::before {
+      content: "";
+      position: absolute;
+      width: 340px; height: 340px;
+      right: -150px; top: -190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--gold) 26%, transparent), transparent 68%);
+      pointer-events: none;
+    }
+    .day-title {
+      font-size: clamp(28px, 7.5vw, 34px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 6px 0 8px;
+      text-wrap: balance;
+    }
+    .hero-progress {
+      height: 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-3) 75%, transparent);
+      overflow: hidden;
+      margin: 16px 0 6px;
+    }
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .hero-progress-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .milestone-box { border-radius: 16px; padding: 14px 16px; background: color-mix(in srgb, var(--gold-soft) 72%, transparent); }
+
+    /* Buttons & tap targets */
+    .btn { min-height: 48px; padding: 12px 20px; font-size: 15px; transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+    .btn-primary { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 88%, var(--gold)), var(--accent)); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 32%, transparent); }
+    .btn-sm { min-height: 44px; padding: 10px 16px; font-size: 13.5px; }
+    .btn[disabled] { opacity: 0.45; pointer-events: none; }
+    .help-circle { width: 32px; height: 32px; }
+
+    /* Passages: clean divided list, no nested boxes */
+    .passage-list { gap: 0; margin: 10px 0 18px; }
+    .passage-row {
+      background: transparent;
+      border: none;
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      border-radius: 0;
+      padding: 6px 2px;
+      min-height: 60px;
+      transition: background 0.15s ease;
+    }
+    .passage-row:first-child { border-top: none; }
+    .passage-row.done { background: transparent; border-color: color-mix(in srgb, var(--border) 75%, transparent); }
+    .passage-check-label { min-height: 48px; }
+    .check-box {
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      border-width: 2px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .passage-row.done .check-box { animation: checkPop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes checkPop { 0% { transform: scale(0.7); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .passage-name { font-size: 17px; transition: opacity 0.2s ease; }
+    .passage-row.done .passage-name { opacity: 0.55; }
+    .read-link { min-height: 44px; padding: 10px 16px; border-color: transparent; background: var(--accent-soft); font-size: 13.5px; transition: transform 0.15s ease, background 0.15s ease; }
+
+    /* Segmented tabs in a shared track */
+    .seg-tabs {
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-2);
+      border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+      border-radius: 22px;
+      margin-bottom: 16px;
+    }
+    .seg-tab {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 13.5px;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(34, 24, 17, 0.12);
+    }
+
+    /* Prose & reflection */
+    .prose { font-size: 16px; line-height: 1.75; }
+    .prose p { margin-bottom: 14px; }
+    .path-field { margin-bottom: 18px; }
+    .path-word { font-size: 15px; }
+    .path-prompt { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
+    textarea { border-radius: 16px; padding: 13px 15px; line-height: 1.55; }
+    input[type="text"], input[type="search"], input[type="date"], input[type="time"], input[type="number"], select {
+      border-radius: 14px; padding: 12px 14px; min-height: 48px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    /* Schedule / progress de-boxing */
+    details.week-acc, details.panel-acc { border-color: color-mix(in srgb, var(--border) 70%, transparent); }
+    details.week-acc summary { padding: 16px 18px; font-size: 16px; min-height: 56px; }
+    .week-days { gap: 2px; padding: 6px 10px 12px; }
+    .sched-day { background: transparent; border-radius: 14px; padding: 12px 10px; min-height: 52px; transition: background 0.15s ease; }
+    .sched-day.done { background: color-mix(in srgb, var(--success-soft) 65%, transparent); }
+    .option-card { padding: 15px 16px; border-radius: 16px; background: transparent; transition: border-color 0.15s ease, background 0.15s ease; }
+    .option-card.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .option-card-title { font-size: 15px; }
+    .option-card-desc { font-size: 13px; line-height: 1.45; }
+    .reg-cell { border-color: transparent; border-radius: 14px; padding: 11px 4px; min-height: 52px; transition: transform 0.15s ease, background 0.15s ease; }
+    .stat-box { border-color: transparent; border-radius: 16px; padding: 14px 8px; }
+    .stat-val { font-family: var(--font-serif); font-size: 24px; }
+    .stat-lbl { font-size: 12px; }
+    .prog-track { height: 9px; }
+    .prog-fill { background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .toggle-row { padding: 14px 0; min-height: 56px; }
+
+    /* Floating pill bottom navigation */
+    .bottom-nav {
+      left: 14px; right: 14px;
+      bottom: calc(12px + var(--safe-bottom));
+      max-width: 680px;
+      margin: 0 auto;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      padding: 7px;
+    }
+    .bottom-nav-inner { max-width: none; gap: 2px; }
+    .nav-btn { min-height: 58px; gap: 2px; font-size: 11.5px; border-radius: 21px; transition: color 0.15s ease, background 0.15s ease; }
+    .nav-pill { padding: 5px 17px; transition: background 0.2s ease, transform 0.2s ease; }
+    .nav-pill svg { width: 22px; height: 22px; display: block; }
+    .nav-btn.active .nav-pill { transform: translateY(-1px); }
+    #toast { bottom: calc(104px + var(--safe-bottom)); box-shadow: var(--shadow-lg); padding: 12px 18px; font-size: 13.5px; }
+    .modal-box { border-radius: 26px; padding: 24px; border-color: transparent; }
+
+    /* Splash: warm gradient, smaller emblem, quicker */
+    #splashScreen {
+      background: radial-gradient(700px 480px at 50% 32%, var(--gold-soft), var(--bg) 70%);
+      transition: opacity 0.18s ease;
+    }
+    .splash-emblem { width: 92px; height: 92px; border-radius: 24px; margin-bottom: 16px; }
+    .splash-title { font-size: 36px; }
+    .splash-verse { font-size: 14px; line-height: 1.6; }
+
+
+    /* Install & Share */
+    .install-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .install-actions .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .qr-box { text-align: center; padding: 16px 12px 12px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 12px; }
+    .qr-box svg { width: 176px; height: 176px; border-radius: 12px; box-shadow: var(--shadow); }
+    .qr-url { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; word-break: break-all; }
+
+    /* View transition (tab changes only) */
+    @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    main#appMain.view-enter > * { animation: viewIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    main#appMain.view-enter > *:nth-child(2) { animation-delay: 0.05s; }
+    main#appMain.view-enter > *:nth-child(3) { animation-delay: 0.1s; }
+    main#appMain.view-enter > *:nth-child(4) { animation-delay: 0.15s; }
+
+    /* Hover + keyboard focus */
+    @media (hover: hover) {
+      .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .btn-outline:hover, .icon-btn:hover { background: var(--surface-2); }
+      .read-link:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface-3)); }
+      .passage-row:hover, .sched-day:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+      .seg-tab:hover { color: var(--text); }
+      .nav-btn:hover { color: var(--text); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+      .option-card:hover, .reg-cell:hover { border-color: var(--accent); }
+      details.week-acc summary:hover, details.panel-acc summary:hover { color: var(--accent); }
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .passage-check-label:focus-visible { outline-offset: 4px; border-radius: 12px; }
+
+    /* Desktop: wider, two-column Today */
+    @media (min-width: 900px) {
+      .topbar { padding-left: 32px; padding-right: 32px; }
+      .topbar-inner { max-width: 1080px; }
+      main#appMain { max-width: 880px; padding: 32px 24px 40px; }
+      main#appMain[data-view="today"] {
+        max-width: 1080px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 20px;
+        align-items: start;
+      }
+      main#appMain[data-view="today"] > .card { margin-bottom: 0; }
+      main#appMain[data-view="today"] > .card.hero { grid-column: 1; grid-row: 1; }
+      main#appMain[data-view="today"] > .card:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+      main#appMain[data-view="today"] > .card:nth-child(3) { grid-column: 1; grid-row: 2; }
+      .card { padding: 26px; }
+      .card.hero { padding: 32px 30px 26px; }
+      .prose { font-size: 16.5px; }
+      .bottom-nav { max-width: 620px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -864,8 +1129,8 @@
         <rect x="284" y="314" width="68" height="12" rx="6" fill="#C89342" transform="rotate(-6.5 284 314)"/>
       </g>
     </svg>
-    <h1 class="splash-title">5 Days</h1>
-    <p class="splash-sub">Five Day Bible Reading Plan</p>
+    <h1 class="splash-title">Five Day Reading Plan</h1>
+    <p class="splash-sub">Read through the Bible, five days a week</p>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     <p class="splash-verse">“Your word is a lamp for my feet and a light on my path.”<br>Psalm 119:105</p>
   </div>
@@ -893,7 +1158,7 @@
         setTimeout(function () {
           el.classList.remove('visible', 'fading');
           el.style.display = 'none';
-        }, 260);
+        }, 180);
       }
 
       function showSplash(force) {
@@ -903,7 +1168,7 @@
         el.style.display = '';
         el.classList.remove('fading');
         el.classList.add('visible');
-        timer = setTimeout(function () { hideSplash(); }, 1350);
+        timer = setTimeout(function () { hideSplash(); }, 750);
       }
 
       window.showSplashScreen = showSplash;
@@ -964,11 +1229,11 @@
           </g>
         </svg>
         <div style="min-width:0">
-          <div class="brand-title">5 Days</div>
-          <div class="brand-sub" id="headerProgress">Five Day Bible Reading</div>
+          <div class="brand-title">Five Day Reading Plan</div>
+          <div class="brand-sub" id="headerProgress">Read through the Bible, five days a week</div>
         </div>
       </div>
-      <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme">☀</button>
+      <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
   </header>
 
@@ -1332,9 +1597,9 @@
         var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var meta = document.getElementById('dynamicThemeColor');
-        if (meta) meta.setAttribute('content', dark ? '#1A130F' : '#FAF6F0');
+        if (meta) meta.setAttribute('content', dark ? '#16110E' : '#FAF6F0');
         var btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = dark ? '☀' : '☾';
+        if (btn) btn.innerHTML = dark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       }
 
       // Toast helper
@@ -1438,6 +1703,9 @@
         var useCombined = showLinks && ((linkMode === 'combined') || (linkMode === 'smart' && tool.supportsCombined));
         var useIndividual = showLinks && !useCombined;
 
+        var checkedCount = passages.filter(function (_, idx) { return isPassageChecked(w, d, idx); }).length;
+        var dayPct = passages.length ? Math.round((checkedCount / passages.length) * 100) : 0;
+
         var passagesHtml = passages.map(function (p, idx) {
           var checked = isPassageChecked(w, d, idx);
           var linkHtml = '';
@@ -1461,7 +1729,7 @@
           if (!tool.supportsCombined) {
             combinedHref = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(readingStr) + '&version=' + encodeURIComponent(tr.bg);
           }
-          combinedHtml = '<a class="btn btn-tonal btn-block mb-12" href="' + esc(combinedHref) + '" target="_blank" rel="noopener noreferrer" data-bible-link="1">Read Full Day on ' + esc(combinedToolName) + ' (' + esc(tr.code) + ') ↗</a>';
+          combinedHtml = '<a class="btn btn-primary btn-block mb-12" href="' + esc(combinedHref) + '" target="_blank" rel="noopener noreferrer" data-bible-link="1">Read Full Day on ' + esc(combinedToolName) + ' (' + esc(tr.code) + ') ↗</a>';
         }
 
         var milestoneHtml = milestone ? (
@@ -1540,7 +1808,7 @@
           '</div>'
         );
 
-        return '<section class="card">' +
+        return '<section class="card hero">' +
           '<div class="row space-between mb-12">' +
             pacePill +
             '<span class="xs muted">' + esc(getWeekDateRange(w)) + '</span>' +
@@ -1553,10 +1821,12 @@
           milestoneHtml +
           '<div class="eyebrow">Week ' + w + ' · Day ' + d + ' of 5</div>' +
           '<h1 class="day-title">' + esc(readingStr) + '</h1>' +
-          '<div class="xs muted">' + (state.settings.paperBible ? 'Paper Bible Mode (links hidden)' : esc(tool.name) + ' (' + esc(tr.code) + ')') + '</div>' +
+          '<div class="small muted">' + (state.settings.paperBible ? 'Paper Bible Mode (links hidden)' : esc(tool.name) + ' (' + esc(tr.code) + ')') + '</div>' +
+          '<div class="hero-progress" role="progressbar" aria-label="Passages read today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + dayPct + '"><div class="hero-progress-fill" style="width:' + dayPct + '%"></div></div>' +
+          '<div class="hero-progress-label">' + checkedCount + ' of ' + passages.length + ' passages read</div>' +
           '<div class="passage-list">' + passagesHtml + '</div>' +
           combinedHtml +
-          '<button class="btn ' + (complete ? 'btn-success' : 'btn-primary') + ' btn-block" type="button" id="markDayBtn">' +
+          '<button class="btn ' + (complete ? 'btn-success' : (useCombined ? 'btn-outline' : 'btn-primary')) + ' btn-block" type="button" id="markDayBtn">' +
             (complete ? '✓ Day Completed (Tap to Undo)' : 'Mark Day Complete') +
           '</button>' +
         '</section>' +
@@ -1897,6 +2167,53 @@
       }
 
       // Render Settings Tab
+
+      // Install & Share
+      var deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (ui.tab === 'settings') render();
+      });
+      window.addEventListener('appinstalled', function () {
+        deferredInstallPrompt = null;
+        showToast('Installed — find Five Day on your home screen.');
+        if (ui.tab === 'settings') render();
+      });
+      function isStandaloneApp() {
+        return Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          (typeof navigator !== 'undefined' && navigator.standalone)
+        );
+      }
+      function isIosDevice() {
+        var ua = navigator.userAgent || '';
+        return /iPhone|iPad|iPod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+      function appShareUrl() {
+        if (/\.github\.io$/.test(window.location.hostname)) {
+          return window.location.origin + window.location.pathname;
+        }
+        return 'https://brandonjhardin.github.io/fiveday/';
+      }
+      function copyAppLink() {
+        var url = appShareUrl();
+        function done() { showToast('Link copied — paste it anywhere to share.'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { showToast(url); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { showToast(url); }
+          document.body.removeChild(ta);
+        }
+      }
+
       function renderSettings() {
         var s = state.settings;
         var linkModes = [
@@ -1982,11 +2299,28 @@
         '</section>' +
 
         '<section class="card">' +
-          '<h2 class="card-title mb-8">Install on Android, iPhone, or iPad</h2>' +
+          '<h2 class="card-title mb-8">Install &amp; Share</h2>' +
           '<p class="xs muted" style="margin:0;line-height:1.55">' +
-            '<strong>Android (Chrome):</strong> Tap the three-dot menu, choose <strong>Add to Home screen</strong>, and tap <strong>Install</strong>.<br>' +
-            '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon, tap <strong>Add to Home Screen</strong>, and ensure <strong>Open as Web App</strong> is enabled.' +
+            (isStandaloneApp()
+              ? 'You are using the installed app. Share the link below so others can install it on their own device — everyone keeps their own progress.'
+              : 'Install Five Day for a full-screen app with its own icon that works offline, or share the link so someone else can install it on their device.') +
           '</p>' +
+          '<div class="install-actions">' +
+            (isStandaloneApp() ? '' : '<button class="btn btn-primary btn-sm" type="button" id="installAppBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Install App</button>') +
+            '<button class="btn btn-tonal btn-sm" type="button" id="shareAppBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share App</button>' +
+            '<button class="btn btn-outline btn-sm" type="button" id="copyAppLinkBtn">Copy Link</button>' +
+            '<button class="btn btn-outline btn-sm" type="button" id="toggleQrBtn" aria-expanded="false" aria-controls="appQrBox">QR Code</button>' +
+          '</div>' +
+          '<div class="qr-box" id="appQrBox" hidden>' +
+            '<svg viewBox="0 0 33 33" role="img" aria-label="QR code linking to the Five Day Reading Plan app" shape-rendering="crispEdges"><rect width="33" height="33" fill="#FFFFFF"/><path d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h1v1h-1zM18 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM15 4h3v1h-3zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h5v1h-5zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h4v1h-4zM16 6h4v1h-4zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM15 7h2v1h-2zM19 7h4v1h-4zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h2v1h-2zM16 10h5v1h-5zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h2v1h-2zM2 11h1v1h-1zM4 11h2v1h-2zM9 11h2v1h-2zM13 11h1v1h-1zM18 11h9v1h-9zM30 11h1v1h-1zM3 12h3v1h-3zM7 12h2v1h-2zM12 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h2v1h-2zM25 12h2v1h-2zM28 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM13 13h5v1h-5zM20 13h3v1h-3zM24 13h3v1h-3zM30 13h1v1h-1zM3 14h1v1h-1zM5 14h5v1h-5zM11 14h1v1h-1zM15 14h3v1h-3zM19 14h1v1h-1zM27 14h2v1h-2zM3 15h1v1h-1zM6 15h1v1h-1zM9 15h4v1h-4zM14 15h2v1h-2zM17 15h5v1h-5zM24 15h1v1h-1zM28 15h3v1h-3zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h3v1h-3zM10 16h3v1h-3zM15 16h1v1h-1zM20 16h2v1h-2zM23 16h1v1h-1zM25 16h1v1h-1zM28 16h3v1h-3zM2 17h1v1h-1zM4 17h2v1h-2zM9 17h5v1h-5zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM3 18h3v1h-3zM7 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM20 18h1v1h-1zM23 18h1v1h-1zM25 18h3v1h-3zM29 18h1v1h-1zM5 19h3v1h-3zM9 19h2v1h-2zM12 19h2v1h-2zM17 19h3v1h-3zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h3v1h-3zM2 20h1v1h-1zM5 20h2v1h-2zM8 20h11v1h-11zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM28 20h1v1h-1zM6 21h2v1h-2zM11 21h1v1h-1zM13 21h1v1h-1zM17 21h3v1h-3zM22 21h1v1h-1zM24 21h2v1h-2zM28 21h1v1h-1zM3 22h2v1h-2zM6 22h1v1h-1zM8 22h1v1h-1zM13 22h3v1h-3zM17 22h12v1h-12zM10 23h2v1h-2zM18 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h5v1h-5zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h2v1h-2zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h2v1h-2zM29 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM19 26h1v1h-1zM22 26h5v1h-5zM28 26h3v1h-3zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM15 27h5v1h-5zM22 27h2v1h-2zM26 27h2v1h-2zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h2v1h-2zM21 28h2v1h-2zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h3v1h-3zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h3v1h-3zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM13 30h5v1h-5zM21 30h2v1h-2zM24 30h2v1h-2zM29 30h1v1h-1z" fill="#221811"/></svg>' +
+            '<div class="qr-url">brandonjhardin.github.io/fiveday</div>' +
+            '<div class="xs muted">Point a phone camera here to open and install the app.</div>' +
+          '</div>' +
+          (isStandaloneApp() ? '' :
+          '<p class="xs muted" style="margin:0;line-height:1.55">' +
+            '<strong>Android (Chrome):</strong> Tap <strong>Install App</strong> above, or use the three-dot menu → <strong>Add to Home screen</strong>.<br>' +
+            '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong>, with <strong>Open as Web App</strong> enabled.' +
+          '</p>') +
         '</section>' +
 
         '<details class="panel-acc">' +
@@ -2009,16 +2343,16 @@
       // Render Bottom Navigation
       function renderNav() {
         var items = [
-          { id: 'today', label: 'Today', icon: '📖' },
-          { id: 'schedule', label: 'Schedule', icon: '☰' },
-          { id: 'companion', label: 'Companion', icon: '✦' },
-          { id: 'progress', label: 'Progress', icon: '▦' },
-          { id: 'settings', label: 'Settings', icon: '⚙' }
+          { id: 'today', label: 'Today', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+          { id: 'schedule', label: 'Schedule', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' },
+          { id: 'companion', label: 'Companion', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>' },
+          { id: 'progress', label: 'Progress', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>' },
+          { id: 'settings', label: 'Settings', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>' }
         ];
         var nav = document.getElementById('bottomNav');
         if (!nav) return;
         nav.innerHTML = items.map(function (it) {
-          return '<button type="button" class="nav-btn ' + (ui.tab === it.id ? 'active' : '') + '" data-nav="' + it.id + '">' +
+          return '<button type="button" class="nav-btn ' + (ui.tab === it.id ? 'active' : '') + '" data-nav="' + it.id + '"' + (ui.tab === it.id ? ' aria-current="page"' : '') + '>' +
             '<span class="nav-pill">' + it.icon + '</span>' +
             '<span>' + it.label + '</span>' +
           '</button>';
@@ -2054,17 +2388,17 @@
         return [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//5 Days Bible Reading//EN',
+          'PRODID:-//Five Day Reading Plan//EN',
           'BEGIN:VEVENT',
-          'SUMMARY:5 Days Bible Reading',
-          'DESCRIPTION:Time for today’s Five Day Bible Reading and P.A.T.H. reflection.',
+          'SUMMARY:Five Day Reading Plan',
+          'DESCRIPTION:Time for today’s Five Day reading and P.A.T.H. reflection.',
           'DTSTART:' + sd + 'T' + hh + mm + '00',
           'DURATION:PT20M',
           'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
           'BEGIN:VALARM',
           'TRIGGER:-PT0M',
           'ACTION:DISPLAY',
-          'DESCRIPTION:5 Days Bible Reading Reminder',
+          'DESCRIPTION:Five Day Reading Plan Reminder',
           'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
@@ -2319,6 +2653,47 @@
           downloadFile('5-days-bible-reminder.ics', buildIcsReminder(), 'text/calendar;charset=utf-8');
           showToast('Calendar reminder exported');
         });
+        var installBtn = document.getElementById('installAppBtn');
+        if (installBtn) installBtn.addEventListener('click', function () {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') {
+                deferredInstallPrompt = null;
+              } else {
+                showToast('No problem — you can install anytime from Settings.');
+              }
+            }).catch(function () {});
+          } else if (isIosDevice()) {
+            showToast('Tap the Share icon, then Add to Home Screen.');
+          } else {
+            showToast('Open your browser menu and choose Install app or Add to Home screen.');
+          }
+        });
+        var shareBtn = document.getElementById('shareAppBtn');
+        if (shareBtn) shareBtn.addEventListener('click', function () {
+          var shareData = {
+            title: 'Five Day Reading Plan',
+            text: 'Read through the Bible five days a week with the Five Day Reading Plan app.',
+            url: appShareUrl()
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(function () {});
+          } else {
+            copyAppLink();
+          }
+        });
+        var copyLinkBtn = document.getElementById('copyAppLinkBtn');
+        if (copyLinkBtn) copyLinkBtn.addEventListener('click', copyAppLink);
+        var qrBtn = document.getElementById('toggleQrBtn');
+        if (qrBtn) qrBtn.addEventListener('click', function () {
+          var box = document.getElementById('appQrBox');
+          if (!box) return;
+          var show = box.hidden;
+          box.hidden = !show;
+          qrBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+          qrBtn.textContent = show ? 'Hide QR Code' : 'QR Code';
+        });
         var dlBackup = document.getElementById('downloadBackupBtn');
         if (dlBackup) dlBackup.addEventListener('click', function () {
           var stamp = new Date().toISOString().slice(0, 10);
@@ -2333,7 +2708,7 @@
           try {
             var file = new File([payload], fname, { type: 'application/json' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              navigator.share({ title: '5 Days Bible Backup', files: [file] }).catch(function () {});
+              navigator.share({ title: 'Five Day Reading Plan Backup', files: [file] }).catch(function () {});
               return;
             }
           } catch (e) {}
@@ -2405,11 +2780,19 @@
         try {
           var main = document.getElementById('appMain');
           if (!main) return;
+          var viewChanged = ui.lastRenderedTab !== ui.tab;
+          ui.lastRenderedTab = ui.tab;
+          main.setAttribute('data-view', ui.tab);
           if (ui.tab === 'today') main.innerHTML = renderToday();
           else if (ui.tab === 'schedule') main.innerHTML = renderSchedule();
           else if (ui.tab === 'companion') main.innerHTML = renderCompanion();
           else if (ui.tab === 'progress') main.innerHTML = renderProgress();
           else if (ui.tab === 'settings') main.innerHTML = renderSettings();
+          if (viewChanged) {
+            main.classList.remove('view-enter');
+            void main.offsetWidth;
+            main.classList.add('view-enter');
+          }
           renderNav();
           updateHeader();
           bindEvents();
