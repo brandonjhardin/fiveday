@@ -51,3 +51,14 @@ python3 -m http.server 8000
 then open http://localhost:8000/. (Opening `index.html` directly from disk
 also works for reading, but the service worker and install prompt require
 http(s).)
+
+## Privacy
+
+- **Anonymous usage counts:** The live site uses [GoatCounter](https://www.goatcounter.com/)
+  to count visits, installs, and shares. It sets no cookies and never
+  receives reading progress, journal entries, or identity.
+- **Optional sync:** Signing in (Settings → Account & Sync) syncs
+  checkmarks, settings, notes, and P.A.T.H. journal entries across
+  devices through Supabase, protected so each account can only access
+  its own data. Without sign-in, everything stays on the device.
+  Synced data can be deleted anytime from Settings.
