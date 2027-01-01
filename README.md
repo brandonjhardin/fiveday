@@ -1,7 +1,7 @@
-# Five Days in the Word — Weekday Bible Reading Plan
+# Five Day Reading Plan
 
 A mobile-first progressive web app (PWA) for the Five Day Bible Reading
-Schedule — your weekday Bible reading plan: read through the Bible in a year, five days a week, with daily
+Schedule: read through the Bible in a year, five days a week, with daily
 commentary and journaling built in.
 
 **Live app:** https://brandonjhardin.github.io/fiveday/

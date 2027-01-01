@@ -1,7 +1,7 @@
 {
-  "name": "Five Days in the Word — Weekday Bible Reading Plan",
-  "short_name": "Five Days",
-  "description": "Five Days in the Word is a weekday Bible reading plan with daily Reader's Companion notes, a P.A.T.H. journal, and smart Bible tool links.",
+  "name": "Five Day Reading Plan",
+  "short_name": "Five Day",
+  "description": "The Five Day Reading Plan: read through the Bible five days a week, with daily Reader's Companion notes, a P.A.T.H. journal, and smart Bible tool links.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
