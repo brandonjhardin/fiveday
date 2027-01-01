@@ -448,6 +448,16 @@
       flex-shrink: 0;
     }
     .read-link:active { transform: scale(0.96); }
+    .passage-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .notes-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 13px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--accent-soft, var(--surface-2)); color: var(--accent);
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: transform var(--dur) var(--ease);
+    }
+    .notes-link:active { transform: scale(0.96); }
+    .sched-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     /* Milestone Banner */
     .milestone-box {
@@ -1677,6 +1687,15 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      var NT_BOOKS = ['Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+      function companionTabForPassage(passage) {
+        if (/^Psalms?\b/i.test(passage)) return 'psalms';
+        for (var i = 0; i < NT_BOOKS.length; i++) {
+          if (passage.indexOf(NT_BOOKS[i]) === 0) return 'nt';
+        }
+        return 'ot';
+      }
+
       // Render Today Tab
       function renderToday() {
         var w = ui.selectedWeek;
@@ -1720,7 +1739,10 @@
               '<span class="check-box">' + (checked ? '✓' : '') + '</span>' +
               '<span class="passage-name">' + esc(p) + '</span>' +
             '</div>' +
-            linkHtml +
+            '<span class="passage-actions">' +
+              '<button class="notes-link" type="button" data-companion-for="' + companionTabForPassage(p) + '" aria-label="Companion notes for ' + esc(p) + '">Notes</button>' +
+              linkHtml +
+            '</span>' +
           '</div>';
         }).join('');
 
@@ -1833,7 +1855,7 @@
           '</button>' +
         '</section>' +
 
-        '<section class="card">' +
+        '<section class="card" id="todayCompanionCard">' +
           '<div class="card-header">' +
             '<div><div class="eyebrow">Mark Roberts</div><h2 class="card-title">Reader’s Companion</h2></div>' +
             '<span class="xs muted">Week ' + w + ', Day ' + d + '</span>' +
@@ -1895,7 +1917,10 @@
                   '<div class="xs muted">Day ' + dy + (MILESTONES[dayKey(wk, dy)] ? ' · ★ Key Milestone' : '') + (noted ? ' · ✎ Note' : '') + '</div>' +
                   '<div style="font-weight:600;font-size:14px">' + esc(txt) + '</div>' +
                 '</div>' +
-                '<span class="pill ' + (done ? 'success' : 'neutral') + '">' + (done ? '✓ Done' : 'Open') + '</span>' +
+                '<span class="sched-actions">' +
+                  '<button class="notes-link" type="button" data-companion-jump-w="' + wk + '" data-companion-jump-d="' + dy + '" aria-label="Companion notes for Week ' + wk + ', Day ' + dy + '">Notes</button>' +
+                  '<span class="pill ' + (done ? 'success' : 'neutral') + '">' + (done ? '✓ Done' : 'Open') + '</span>' +
+                '</span>' +
               '</div>'
             );
           }
@@ -2783,6 +2808,28 @@
             render();
             var inp = document.getElementById('schedSearchInput');
             if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
+          });
+        }
+        var compFors = main.querySelectorAll('[data-companion-for]');
+        for (var cf = 0; cf < compFors.length; cf++) {
+          compFors[cf].addEventListener('click', function (e) {
+            e.stopPropagation();
+            ui.todayCompanionTab = this.getAttribute('data-companion-for');
+            render();
+            var card = document.getElementById('todayCompanionCard');
+            if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        var compJumps = main.querySelectorAll('[data-companion-jump-w]');
+        for (var cj = 0; cj < compJumps.length; cj++) {
+          compJumps[cj].addEventListener('click', function (e) {
+            e.stopPropagation();
+            ui.compWeek = Number(this.getAttribute('data-companion-jump-w'));
+            ui.compDay = Number(this.getAttribute('data-companion-jump-d'));
+            ui.compSubTab = 'companion';
+            ui.tab = 'companion';
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           });
         }
         var jumps = main.querySelectorAll('[data-jump-w]');
