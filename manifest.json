@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1E1510",
-  "theme_color": "#1E1510",
+  "background_color": "#16110E",
+  "theme_color": "#16110E",
   "categories": [
     "books",
     "lifestyle",
