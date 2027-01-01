@@ -2082,6 +2082,28 @@
         return '<section>' + navHtml + bodyHtml + '</section>';
       }
 
+      function catchupOptionsHtml(behind) {
+        if (!behind) {
+          return '<p class="small muted" style="margin:8px 0 0">You are not behind schedule. Move the slider to preview how a recovery plan would work.</p>';
+        }
+        var opt1Weeks = Math.ceil(behind / 2);
+        var nextU = findNextUnread();
+        return '<div class="mt-12">' +
+          '<div class="option-card active mb-8" style="cursor:default">' +
+            '<div class="option-card-title">Option 1: Use Your 2 Built-In Catch-Up Days (Recommended)</div>' +
+            '<div class="option-card-desc">Read 7 days per week (1 reading per day) instead of 5. You will erase ' + behind + ' missed ' + (behind === 1 ? 'day' : 'days') + ' in <strong>' + opt1Weeks + ' ' + (opt1Weeks === 1 ? 'week' : 'weeks') + '</strong> without doubling up on any single day.</div>' +
+          '</div>' +
+          '<div class="option-card mb-8" style="cursor:default">' +
+            '<div class="option-card-title">Option 2: Morning + Evening Double-Up</div>' +
+            '<div class="option-card-desc">Do 2 readings per day (Old Testament in the morning, New Testament and Psalm in the evening) to catch up in <strong>' + behind + ' ' + (behind === 1 ? 'day' : 'days') + '</strong>.</div>' +
+          '</div>' +
+          '<div class="option-card" style="cursor:default">' +
+            '<div class="option-card-title">Option 3: Grace Reset (Mark Roberts Rule)</div>' +
+            '<div class="option-card-desc">Jump straight to today’s scheduled reading and keep moving forward, or shift your plan Start Date forward by ' + Math.ceil(behind * 7 / 5) + ' days in Settings. Next unread is Week ' + nextU.w + ', Day ' + nextU.d + '.</div>' +
+          '</div>' +
+        '</div>';
+      }
+
       // Render Progress Tab
       function renderProgress() {
         var done = countCompletedDays();
@@ -2109,33 +2131,10 @@
           }
         }
 
-        // Offline Catch-Up Planner
+        // Catch-Up Planner
         var actualBehind = pace.started && pace.delta < 0 ? Math.abs(pace.delta) : 0;
         var behind = ui.catchupBehindSim > 0 ? ui.catchupBehindSim : actualBehind;
-        var catchupHtml = '';
-        if (behind === 0) {
-          catchupHtml = '<p class="small muted" style="margin:8px 0 0">You are not behind schedule. Use the simulator above anytime if you want to preview how a recovery plan works.</p>';
-        } else {
-          var opt1Weeks = Math.ceil(behind / 2);
-          var opt2Days = behind;
-          var nextU = findNextUnread();
-          catchupHtml =
-            '<div class="mt-12">' +
-              '<div class="option-card active mb-8" style="cursor:default">' +
-                '<div class="option-card-title">Option 1: Use Your 2 Built-In Catch-Up Days (Recommended)</div>' +
-                '<div class="option-card-desc">Read 7 days per week (1 reading per day) instead of 5. You will erase ' + behind + ' missed ' + (behind === 1 ? 'day' : 'days') + ' in <strong>' + opt1Weeks + ' ' + (opt1Weeks === 1 ? 'week' : 'weeks') + '</strong> without doubling up on any single day.</div>' +
-              '</div>' +
-              '<div class="option-card mb-8" style="cursor:default">' +
-                '<div class="option-card-title">Option 2: Morning + Evening Double-Up</div>' +
-                '<div class="option-card-desc">Do 2 readings per day (Old Testament in the morning, New Testament and Psalm in the evening) to catch up in <strong>' + opt2Days + ' ' + (opt2Days === 1 ? 'day' : 'days') + '</strong>.</div>' +
-              '</div>' +
-              '<div class="option-card" style="cursor:default">' +
-                '<div class="option-card-title">Option 3: Grace Reset (Mark Roberts Rule)</div>' +
-                '<div class="option-card-desc">Jump straight to today’s scheduled reading and keep moving forward, or shift your plan Start Date forward by ' + Math.ceil(behind * 7 / 5) + ' days in Settings. Next unread is Week ' + nextU.w + ', Day ' + nextU.d + '.</div>' +
-              '</div>' +
-            '</div>';
-        }
-
+        var catchupHtml = catchupOptionsHtml(behind);
 
         return '<section class="card">' +
           '<div class="card-header"><h2 class="card-title">Year Progress</h2><span class="pill">' + pct + '%</span></div>' +
@@ -2153,10 +2152,10 @@
         '</section>' +
 
         '<section class="card">' +
-          '<div class="card-header"><h2 class="card-title">Offline Catch-Up Planner</h2><span class="xs muted">Works 100% offline</span></div>' +
-          '<label class="xs muted" for="simBehindInput">Simulate Days Behind (0 uses your actual schedule): <strong>' + behind + ' days</strong></label>' +
-          '<input type="range" id="simBehindInput" min="0" max="30" value="' + ui.catchupBehindSim + '" style="width:100%;margin-top:6px">' +
-          catchupHtml +
+          '<div class="card-header"><h2 class="card-title">Catch-Up Planner</h2><span class="xs muted">No guilt, just a plan</span></div>' +
+          '<label class="xs muted" for="simBehindInput">Days behind: <strong id="simBehindLabel">' + behind + (behind === 1 ? ' day' : ' days') + '</strong>' + (ui.catchupBehindSim > 0 ? ' (simulating — slide to 0 for your actual schedule)' : ' (your actual schedule)') + '</label>' +
+          '<input type="range" id="simBehindInput" min="0" max="30" step="1" value="' + ui.catchupBehindSim + '" style="width:100%;margin-top:6px" aria-label="Simulate days behind">' +
+          '<div id="catchupOptions">' + catchupHtml + '</div>' +
         '</section>';
       }
 
@@ -2826,7 +2825,13 @@
         var simRange = document.getElementById('simBehindInput');
         if (simRange) simRange.addEventListener('input', function () {
           ui.catchupBehindSim = Number(this.value);
-          render();
+          var paceNow = getSchedulePaceInfo();
+          var actual = paceNow.started && paceNow.delta < 0 ? Math.abs(paceNow.delta) : 0;
+          var behindNow = ui.catchupBehindSim > 0 ? ui.catchupBehindSim : actual;
+          var label = document.getElementById('simBehindLabel');
+          if (label) label.textContent = behindNow + (behindNow === 1 ? ' day' : ' days');
+          var box = document.getElementById('catchupOptions');
+          if (box) box.innerHTML = catchupOptionsHtml(behindNow);
         });
         var regBtns = main.querySelectorAll('[data-reg-week]');
         for (var rb = 0; rb < regBtns.length; rb++) {
