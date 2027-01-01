@@ -1407,6 +1407,8 @@
       var state = loadState();
       function saveState() {
         safeSet(STORAGE_KEY, JSON.stringify(state));
+        safeSet('fiveDays_local_modified_at', String(Date.now()));
+        if (typeof scheduleSync === 'function') scheduleSync();
       }
 
       // UI transient state
@@ -2178,6 +2180,7 @@
       window.addEventListener('appinstalled', function () {
         deferredInstallPrompt = null;
         showToast('Installed — find Five Day on your home screen.');
+        if (typeof gcEvent === 'function') gcEvent('install');
         if (ui.tab === 'settings') render();
       });
       function isStandaloneApp() {
@@ -2212,6 +2215,247 @@
           try { document.execCommand('copy'); done(); } catch (e) { showToast(url); }
           document.body.removeChild(ta);
         }
+      }
+
+
+      // Anonymous usage counting (GoatCounter). Counts visits/installs/shares
+      // only — never progress, journal content, or identity.
+      function gcEvent(name) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: name, title: name, event: true });
+          }
+        } catch (e) {}
+      }
+
+      // Optional account sync (Supabase). Opt-in only; without sign-in the
+      // app is local-only exactly as before.
+      var SUPABASE_URL = 'https://uhylqpawnazhuezrhdub.supabase.co';
+      var SUPABASE_KEY = 'sb_publishable_MB2LWrOc4zbAvv3v8D5-NA_1P3aNEam';
+      var SYNC_SESSION_KEY = 'fiveDays_sync_session_v1';
+      var syncSession = null;
+      try {
+        var rawSession = safeGet(SYNC_SESSION_KEY);
+        if (rawSession) syncSession = JSON.parse(rawSession);
+      } catch (e) { syncSession = null; }
+      var syncStatus = { busy: false, lastSynced: null, message: '' };
+      var syncTimer = null;
+      var suppressSyncSchedule = false;
+
+      function saveSyncSession() {
+        if (syncSession) safeSet(SYNC_SESSION_KEY, JSON.stringify(syncSession));
+        else { try { localStorage.removeItem(SYNC_SESSION_KEY); } catch (e) {} }
+      }
+      function syncSignedIn() {
+        return Boolean(syncSession && syncSession.access_token && syncSession.user);
+      }
+      function parseAuthHash() {
+        try {
+          var hash = window.location.hash || '';
+          if (hash.indexOf('access_token=') === -1) return false;
+          var params = {};
+          hash.replace(/^#/, '').split('&').forEach(function (pair) {
+            var i = pair.indexOf('=');
+            if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' '));
+          });
+          if (!params.access_token) return false;
+          syncSession = {
+            access_token: params.access_token,
+            refresh_token: params.refresh_token || '',
+            expires_at: Date.now() + (parseInt(params.expires_in, 10) || 3600) * 1000,
+            user: null
+          };
+          saveSyncSession();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          return true;
+        } catch (e) { return false; }
+      }
+      function supaFetch(path, opts) {
+        opts = opts || {};
+        var headers = {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        };
+        if (syncSession && syncSession.access_token) {
+          headers['Authorization'] = 'Bearer ' + syncSession.access_token;
+        }
+        if (opts.headers) Object.assign(headers, opts.headers);
+        return fetch(SUPABASE_URL + path, {
+          method: opts.method || 'GET',
+          headers: headers,
+          body: opts.body ? JSON.stringify(opts.body) : undefined
+        }).then(function (res) {
+          return res.text().then(function (text) {
+            var data = null;
+            try { data = text ? JSON.parse(text) : null; } catch (e) {}
+            if (!res.ok) {
+              var msg = (data && (data.msg || data.message || data.error_description || data.error)) || ('Request failed (' + res.status + ')');
+              throw new Error(msg);
+            }
+            return data;
+          });
+        });
+      }
+      function ensureFreshToken() {
+        if (!syncSession) return Promise.reject(new Error('Not signed in'));
+        if (syncSession.expires_at && syncSession.expires_at > Date.now() + 60000) {
+          return Promise.resolve();
+        }
+        if (!syncSession.refresh_token) return Promise.reject(new Error('Session expired — sign in again'));
+        return supaFetch('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          body: { refresh_token: syncSession.refresh_token }
+        }).then(function (data) {
+          syncSession.access_token = data.access_token;
+          syncSession.refresh_token = data.refresh_token || syncSession.refresh_token;
+          syncSession.expires_at = Date.now() + (data.expires_in || 3600) * 1000;
+          if (data.user) syncSession.user = { id: data.user.id, email: data.user.email };
+          saveSyncSession();
+        });
+      }
+      function fetchSyncUser() {
+        if (syncSession.user && syncSession.user.id) return Promise.resolve(syncSession.user);
+        return supaFetch('/auth/v1/user').then(function (u) {
+          syncSession.user = { id: u.id, email: u.email };
+          saveSyncSession();
+          return syncSession.user;
+        });
+      }
+      function mergeStates(local, cloud, cloudUpdatedAt) {
+        var def = defaultState();
+        cloud = cloud || {};
+        var merged = {
+          checkedPassages: {},
+          completedDates: {},
+          notes: {},
+          pathNotes: {},
+          habit: {},
+          settings: {}
+        };
+        var keys = {};
+        Object.keys(local.checkedPassages || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(cloud.checkedPassages || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(keys).forEach(function (k) {
+          var set = {};
+          (local.checkedPassages[k] || []).forEach(function (i) { set[i] = 1; });
+          (cloud.checkedPassages[k] || []).forEach(function (i) { set[i] = 1; });
+          merged.checkedPassages[k] = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+        });
+        keys = {};
+        Object.keys(local.completedDates || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(cloud.completedDates || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(keys).forEach(function (k) {
+          var a = local.completedDates[k], b = cloud.completedDates[k];
+          merged.completedDates[k] = (a && b) ? (a < b ? a : b) : (a || b);
+        });
+        function pickText(a, b) {
+          a = a || ''; b = b || '';
+          if (!a) return b;
+          if (!b) return a;
+          return b.length > a.length ? b : a;
+        }
+        keys = {};
+        Object.keys(local.notes || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(cloud.notes || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(keys).forEach(function (k) {
+          var v = pickText(local.notes[k], cloud.notes[k]);
+          if (v) merged.notes[k] = v;
+        });
+        keys = {};
+        Object.keys(local.pathNotes || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(cloud.pathNotes || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(keys).forEach(function (k) {
+          var a = local.pathNotes[k] || {}, b = cloud.pathNotes[k] || {};
+          var entry = {
+            p: pickText(a.p, b.p), a: pickText(a.a, b.a),
+            t: pickText(a.t, b.t), h: pickText(a.h, b.h)
+          };
+          if (entry.p || entry.a || entry.t || entry.h) merged.pathNotes[k] = entry;
+        });
+        var localModified = parseInt(safeGet('fiveDays_local_modified_at') || '0', 10) || 0;
+        var cloudTime = cloudUpdatedAt ? Date.parse(cloudUpdatedAt) : 0;
+        var newer = cloudTime > localModified ? cloud : local;
+        merged.habit = Object.assign({}, def.habit, newer.habit || {});
+        merged.settings = Object.assign({}, def.settings, newer.settings || {});
+        return merged;
+      }
+      function scheduleSync() {
+        if (suppressSyncSchedule || !syncSignedIn()) return;
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(function () { syncNow(false); }, 3000);
+      }
+      function syncNow(manual) {
+        if (!syncSession || !syncSession.access_token || syncStatus.busy) return Promise.resolve();
+        if (typeof fetch === 'undefined') return Promise.resolve();
+        syncStatus.busy = true;
+        syncStatus.message = 'Syncing…';
+        if (ui.tab === 'settings') render();
+        return ensureFreshToken()
+          .then(fetchSyncUser)
+          .then(function (user) {
+            return supaFetch('/rest/v1/user_state?select=state,updated_at&user_id=eq.' + encodeURIComponent(user.id))
+              .then(function (rows) { return { user: user, row: rows && rows[0] }; });
+          })
+          .then(function (ctx) {
+            var merged = ctx.row
+              ? mergeStates(state, ctx.row.state, ctx.row.updated_at)
+              : state;
+            suppressSyncSchedule = true;
+            state = merged;
+            safeSet(STORAGE_KEY, JSON.stringify(state));
+            suppressSyncSchedule = false;
+            return supaFetch('/rest/v1/user_state', {
+              method: 'POST',
+              headers: { 'Prefer': 'resolution=merge-duplicates' },
+              body: { user_id: ctx.user.id, state: state, updated_at: new Date().toISOString() }
+            });
+          })
+          .then(function () {
+            syncStatus.busy = false;
+            syncStatus.lastSynced = new Date();
+            syncStatus.message = '';
+            gcEvent('sync-completed');
+            if (manual) showToast('Synced — progress and journal are up to date.');
+            render();
+          })
+          .catch(function (err) {
+            syncStatus.busy = false;
+            syncStatus.message = 'Sync paused: ' + err.message + ' Your progress is safe on this device and will retry.';
+            if (manual) showToast('Sync failed — progress is safe on this device.');
+            if (ui.tab === 'settings') render();
+          });
+      }
+      function sendSignInLink(email) {
+        return supaFetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(appShareUrl()), {
+          method: 'POST',
+          body: { email: email, create_user: true }
+        });
+      }
+      function signOutSync() {
+        var done = function () {
+          syncSession = null;
+          saveSyncSession();
+          syncStatus.lastSynced = null;
+          syncStatus.message = '';
+          showToast('Signed out. Progress stays on this device.');
+          render();
+        };
+        if (syncSignedIn() && typeof fetch !== 'undefined') {
+          supaFetch('/auth/v1/logout', { method: 'POST' }).then(done).catch(done);
+        } else done();
+      }
+      function deleteSyncedData() {
+        if (!syncSignedIn()) return;
+        ensureFreshToken().then(fetchSyncUser).then(function (user) {
+          return supaFetch('/rest/v1/user_state?user_id=eq.' + encodeURIComponent(user.id), { method: 'DELETE' });
+        }).then(function () {
+          showToast('Synced data deleted from the cloud.');
+          signOutSync();
+        }).catch(function (err) {
+          showToast('Could not delete: ' + err.message);
+        });
       }
 
       function renderSettings() {
@@ -2296,6 +2540,33 @@
             '<button class="btn btn-outline btn-sm" type="button" id="importBackupBtn">Restore Backup</button>' +
             '<input type="file" id="importFileInput" accept=".json,application/json" style="display:none">' +
           '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<h2 class="card-title mb-8">Account &amp; Sync</h2>' +
+          (syncSignedIn() ?
+            '<p class="xs muted" style="margin:0 0 8px;line-height:1.55">Signed in as <strong>' + esc(syncSession.user.email || '') + '</strong>. Your checkmarks, settings, and P.A.T.H. journal sync across your devices.</p>' +
+            '<p class="xs muted" style="margin:0;line-height:1.55">' +
+              (syncStatus.busy ? 'Syncing…' :
+               syncStatus.message ? esc(syncStatus.message) :
+               syncStatus.lastSynced ? 'Last synced ' + esc(syncStatus.lastSynced.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) + '.' :
+               'Sync is on.') +
+            '</p>' +
+            '<div class="install-actions">' +
+              '<button class="btn btn-primary btn-sm" type="button" id="syncNowBtn">Sync Now</button>' +
+              '<button class="btn btn-outline btn-sm" type="button" id="signOutBtn">Sign Out</button>' +
+              '<button class="btn btn-outline btn-sm" type="button" id="deleteSyncBtn">Delete Synced Data</button>' +
+            '</div>'
+          :
+            '<p class="xs muted" style="margin:0 0 8px;line-height:1.55">Optional. Sign in to keep your checkmarks, settings, and P.A.T.H. journal in sync across phone, tablet, and computer. Without an account, everything stays only on this device.</p>' +
+            '<p class="xs muted" style="margin:0 0 12px;line-height:1.55">Syncing uploads your progress <strong>and journal entries</strong> to a cloud database where only your account can access them. The app owner could technically view stored data in the database dashboard, so only enable sync if you are comfortable with that.</p>' +
+            '<div class="row">' +
+              '<div style="flex:1;min-width:200px"><input type="email" id="syncEmailInput" placeholder="you@example.com" autocomplete="email"></div>' +
+              '<button class="btn btn-primary btn-sm" type="button" id="sendSignInLinkBtn">Email Sign-In Link</button>' +
+            '</div>' +
+            (syncStatus.message ? '<p class="xs muted mt-8" style="line-height:1.55">' + esc(syncStatus.message) + '</p>' : '')
+          ) +
+          '<p class="xs muted" style="margin:8px 0 0;line-height:1.55">Anonymous usage counts (visits, installs, shares) are collected to see how many people use the app. They never include your progress, journal, or identity.</p>' +
         '</section>' +
 
         '<section class="card">' +
@@ -2653,6 +2924,31 @@
           downloadFile('5-days-bible-reminder.ics', buildIcsReminder(), 'text/calendar;charset=utf-8');
           showToast('Calendar reminder exported');
         });
+        var sendLinkBtn = document.getElementById('sendSignInLinkBtn');
+        if (sendLinkBtn) sendLinkBtn.addEventListener('click', function () {
+          var input = document.getElementById('syncEmailInput');
+          var email = input ? input.value.trim() : '';
+          if (!email || email.indexOf('@') === -1) { showToast('Enter your email address first.'); return; }
+          sendLinkBtn.disabled = true;
+          sendSignInLink(email).then(function () {
+            syncStatus.message = 'Check your email for a sign-in link. Open it on this device to finish signing in and turn on sync.';
+            gcEvent('sign-in-link-sent');
+            render();
+          }).catch(function (err) {
+            syncStatus.message = 'Could not send the link: ' + err.message;
+            render();
+          });
+        });
+        var syncNowBtn = document.getElementById('syncNowBtn');
+        if (syncNowBtn) syncNowBtn.addEventListener('click', function () { syncNow(true); });
+        var signOutBtn = document.getElementById('signOutBtn');
+        if (signOutBtn) signOutBtn.addEventListener('click', signOutSync);
+        var deleteSyncBtn = document.getElementById('deleteSyncBtn');
+        if (deleteSyncBtn) deleteSyncBtn.addEventListener('click', function () {
+          if (window.confirm('Delete your synced progress and journal from the cloud? Your copy on this device will stay.')) {
+            deleteSyncedData();
+          }
+        });
         var installBtn = document.getElementById('installAppBtn');
         if (installBtn) installBtn.addEventListener('click', function () {
           if (deferredInstallPrompt) {
@@ -2678,13 +2974,14 @@
             url: appShareUrl()
           };
           if (navigator.share) {
+            gcEvent('share-app');
             navigator.share(shareData).catch(function () {});
           } else {
             copyAppLink();
           }
         });
         var copyLinkBtn = document.getElementById('copyAppLinkBtn');
-        if (copyLinkBtn) copyLinkBtn.addEventListener('click', copyAppLink);
+        if (copyLinkBtn) copyLinkBtn.addEventListener('click', function () { gcEvent('copy-link'); copyAppLink(); });
         var qrBtn = document.getElementById('toggleQrBtn');
         if (qrBtn) qrBtn.addEventListener('click', function () {
           var box = document.getElementById('appQrBox');
@@ -2693,6 +2990,7 @@
           box.hidden = !show;
           qrBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
           qrBtn.textContent = show ? 'Hide QR Code' : 'QR Code';
+          if (show) gcEvent('qr-view');
         });
         var dlBackup = document.getElementById('downloadBackupBtn');
         if (dlBackup) dlBackup.addEventListener('click', function () {
@@ -2862,6 +3160,12 @@
       // Boot
       function init() {
         applyTheme();
+        var justSignedIn = parseAuthHash();
+        if (justSignedIn) {
+          setTimeout(function () { showToast('Signed in — syncing your progress and journal.'); }, 400);
+        }
+        if (isStandaloneApp()) setTimeout(function () { gcEvent('standalone-launch'); }, 1500);
+        if (syncSignedIn() || justSignedIn) setTimeout(function () { syncNow(justSignedIn); }, 600);
         var nu = findNextUnread();
         ui.selectedWeek = nu.w;
         ui.selectedDay = nu.d;
@@ -2884,6 +3188,17 @@
         init();
       }
     })();
+  </script>
+
+  <!-- Anonymous usage counting (GoatCounter), live site only -->
+  <script>
+    if (window.location && window.location.hostname === 'brandonjhardin.github.io') {
+      var gcScript = document.createElement('script');
+      gcScript.async = true;
+      gcScript.src = '//gc.zgo.at/count.js';
+      gcScript.setAttribute('data-goatcounter', 'https://fiveday.goatcounter.com/count');
+      document.head.appendChild(gcScript);
+    }
   </script>
 
   <!-- Register Service Worker for Android Chrome Installability & Offline Caching -->
