@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>5 Days - Bible Reading Plan</title>
-  <meta name="description" content="Five Day Bible Reading Schedule with daily Reader's Companion notes, P.A.T.H. journal, and smart Bible tool links.">
+  <title>Five Days in the Word — Weekday Bible Reading Plan</title>
+  <meta name="description" content="Five Days in the Word is a weekday Bible reading plan with daily Reader's Companion notes, a P.A.T.H. journal, and smart Bible tool links.">
 
   <!-- PWA Manifest (relative path for GitHub Pages project sites) -->
   <link rel="manifest" href="./manifest.json">
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-maskable-512.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="5 Days">
+  <meta name="apple-mobile-web-app-title" content="Five Days">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Apply saved theme BEFORE first paint to avoid flash -->
@@ -854,7 +854,7 @@
       padding: calc(12px + var(--safe-top)) 20px 12px;
     }
     .brand-logo { width: 40px; height: 40px; border-radius: 12px; box-shadow: var(--shadow); }
-    .brand-title { font-family: var(--font-serif); font-size: 20px; letter-spacing: -0.01em; }
+    .brand-title { font-family: var(--font-serif); font-size: clamp(17px, 5.2vw, 20px); letter-spacing: -0.01em; white-space: nowrap; }
     .brand-sub { font-size: 12.5px; }
     .icon-btn { width: 44px; height: 44px; border-color: transparent; transition: transform 0.15s ease, background 0.15s ease; }
     .icon-btn svg { width: 20px; height: 20px; }
@@ -1121,8 +1121,8 @@
         <rect x="284" y="314" width="68" height="12" rx="6" fill="#C89342" transform="rotate(-6.5 284 314)"/>
       </g>
     </svg>
-    <h1 class="splash-title">5 Days</h1>
-    <p class="splash-sub">Five Day Bible Reading Plan</p>
+    <h1 class="splash-title">Five Days in the Word</h1>
+    <p class="splash-sub">Your weekday Bible reading plan</p>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     <p class="splash-verse">“Your word is a lamp for my feet and a light on my path.”<br>Psalm 119:105</p>
   </div>
@@ -1221,8 +1221,8 @@
           </g>
         </svg>
         <div style="min-width:0">
-          <div class="brand-title">5 Days</div>
-          <div class="brand-sub" id="headerProgress">Five Day Bible Reading</div>
+          <div class="brand-title">Five Days in the Word</div>
+          <div class="brand-sub" id="headerProgress">Your weekday Bible reading plan</div>
         </div>
       </div>
       <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
@@ -2316,17 +2316,17 @@
         return [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//5 Days Bible Reading//EN',
+          'PRODID:-//Five Days in the Word//EN',
           'BEGIN:VEVENT',
-          'SUMMARY:5 Days Bible Reading',
-          'DESCRIPTION:Time for today’s Five Day Bible Reading and P.A.T.H. reflection.',
+          'SUMMARY:Five Days in the Word — Bible Reading',
+          'DESCRIPTION:Time for today’s Five Days in the Word reading and P.A.T.H. reflection.',
           'DTSTART:' + sd + 'T' + hh + mm + '00',
           'DURATION:PT20M',
           'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
           'BEGIN:VALARM',
           'TRIGGER:-PT0M',
           'ACTION:DISPLAY',
-          'DESCRIPTION:5 Days Bible Reading Reminder',
+          'DESCRIPTION:Five Days in the Word Bible Reading Reminder',
           'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
@@ -2595,7 +2595,7 @@
           try {
             var file = new File([payload], fname, { type: 'application/json' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              navigator.share({ title: '5 Days Bible Backup', files: [file] }).catch(function () {});
+              navigator.share({ title: 'Five Days in the Word Backup', files: [file] }).catch(function () {});
               return;
             }
           } catch (e) {}
