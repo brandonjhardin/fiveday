@@ -1427,6 +1427,7 @@
         selectedWeek: 1,
         selectedDay: 1,
         todayCompanionTab: 'ot',
+        todayCompanionOpen: false,
         schedSort: 'next',
         schedQuery: '',
         compSubTab: 'companion',
@@ -1719,7 +1720,7 @@
         }
 
         // Determine link display mode
-        var linkMode = state.settings.linkMode || 'smart';
+        var linkMode = 'smart';
         var showLinks = !state.settings.paperBible;
         var useCombined = showLinks && ((linkMode === 'combined') || (linkMode === 'smart' && tool.supportsCombined));
         var useIndividual = showLinks && !useCombined;
@@ -1858,9 +1859,9 @@
         '<section class="card" id="todayCompanionCard">' +
           '<div class="card-header">' +
             '<div><div class="eyebrow">Mark Roberts</div><h2 class="card-title">Reader’s Companion</h2></div>' +
-            '<span class="xs muted">Week ' + w + ', Day ' + d + '</span>' +
+            '<button class="btn btn-tonal btn-sm" type="button" id="toggleCompanionBtn" aria-expanded="' + (ui.todayCompanionOpen ? 'true' : 'false') + '">' + (ui.todayCompanionOpen ? 'Hide Notes' : 'Show Notes') + '</button>' +
           '</div>' +
-          compBodyHtml +
+          (ui.todayCompanionOpen ? compBodyHtml : '<p class="small muted" style="margin:0">Notes for Week ' + w + ', Day ' + d + ' — tap a passage’s Notes button or Show Notes.</p>') +
         '</section>' +
 
         '<section class="card">' +
@@ -1869,10 +1870,7 @@
               '<h2 class="card-title">Daily Reflection</h2>' +
               '<button class="help-circle" type="button" id="openPathHelpBtn" aria-label="Explain P.A.T.H. tool" title="What is P.A.T.H.?">?</button>' +
             '</div>' +
-            '<div class="seg-tabs" style="margin-bottom:0">' +
-              '<button class="seg-tab ' + (reflMode === 'path' ? 'active' : '') + '" type="button" data-refl-mode="path">P.A.T.H.</button>' +
-              '<button class="seg-tab ' + (reflMode === 'quick' ? 'active' : '') + '" type="button" data-refl-mode="quick">Quick Note</button>' +
-            '</div>' +
+
           '</div>' +
           reflFieldsHtml +
         '</section>';
@@ -1880,19 +1878,13 @@
 
       // Render Schedule Tab
       function renderSchedule() {
-        var sortOpts = [
-          { id: 'next', title: 'Next Unread First', desc: 'Starts with the week containing your next unread day so you can jump right in.' },
-          { id: 'plan', title: 'Week 1 to 52 (Plan Order)', desc: 'Shows the full chronological year from Genesis through Revelation.' },
-          { id: 'unread', title: 'Unread Days Only', desc: 'Hides finished days so you only see remaining readings.' },
-          { id: 'notes', title: 'Completed & Notes', desc: 'Filters to days you have finished or journaled on.' }
-        ];
 
         var nextU = findNextUnread();
         var q = (ui.schedQuery || '').trim().toLowerCase();
 
         var weekIndices = [];
         for (var w = 1; w <= 52; w++) weekIndices.push(w);
-        if (ui.schedSort === 'next') {
+        if (true) {
           weekIndices.sort(function (a, b) {
             var aAfter = a >= nextU.w ? 0 : 1;
             var bAfter = b >= nextU.w ? 0 : 1;
@@ -1908,8 +1900,6 @@
             var txt = getDayReading(wk, dy);
             var done = isDayComplete(wk, dy);
             var noted = hasAnyNote(wk, dy);
-            if (ui.schedSort === 'unread' && done) continue;
-            if (ui.schedSort === 'notes' && !done && !noted) continue;
             if (q && txt.toLowerCase().indexOf(q) === -1 && ('week ' + wk).indexOf(q) === -1) continue;
             dayRows.push(
               '<div class="sched-day ' + (done ? 'done' : '') + '" data-jump-w="' + wk + '" data-jump-d="' + dy + '">' +
@@ -1926,7 +1916,7 @@
           }
           if (!dayRows.length) return;
           var wkDone = countWeekCompleted(wk);
-          var isOpen = (wk === nextU.w && !q) || Boolean(q) || (ui.schedSort === 'notes');
+          var isOpen = (wk === nextU.w && !q) || Boolean(q);
           weeksHtml += '<details class="week-acc" ' + (isOpen ? 'open' : '') + '>' +
             '<summary>' +
               '<span>Week ' + wk + ' <span class="xs muted" style="font-weight:500">(' + esc(getWeekDateRange(wk)) + ')</span></span>' +
@@ -1941,15 +1931,7 @@
         }
 
         return '<section class="card">' +
-          '<h2 class="card-title mb-8">Sort & Filter Readings</h2>' +
-          '<div class="option-grid two-col mb-12">' +
-            sortOpts.map(function (o) {
-              return '<button type="button" class="option-card ' + (ui.schedSort === o.id ? 'active' : '') + '" data-sched-sort="' + o.id + '">' +
-                '<div class="option-card-title">' + esc(o.title) + '</div>' +
-                '<div class="option-card-desc">' + esc(o.desc) + '</div>' +
-              '</button>';
-            }).join('') +
-          '</div>' +
+          '<h2 class="card-title mb-8">Find a Reading</h2>' +
           '<input type="search" id="schedSearchInput" value="' + esc(ui.schedQuery) + '" placeholder="Search a book, chapter, or week (e.g. Isaiah 53)...">' +
         '</section>' +
 
@@ -2154,16 +2136,6 @@
             '</div>';
         }
 
-        // 52-Week Register
-        var cells = '';
-        for (var wk = 1; wk <= 52; wk++) {
-          var c = countWeekCompleted(wk);
-          var cls = c === 5 ? 'complete' : (c > 0 ? 'partial' : '');
-          cells += '<button type="button" class="reg-cell ' + cls + '" data-reg-week="' + wk + '" title="Week ' + wk + ' (' + esc(getWeekDateRange(wk)) + ')">' +
-            '<div class="reg-wk">W' + wk + '</div>' +
-            '<div class="reg-ct">' + c + '/5</div>' +
-          '</button>';
-        }
 
         return '<section class="card">' +
           '<div class="card-header"><h2 class="card-title">Year Progress</h2><span class="pill">' + pct + '%</span></div>' +
@@ -2185,11 +2157,6 @@
           '<label class="xs muted" for="simBehindInput">Simulate Days Behind (0 uses your actual schedule): <strong>' + behind + ' days</strong></label>' +
           '<input type="range" id="simBehindInput" min="0" max="30" value="' + ui.catchupBehindSim + '" style="width:100%;margin-top:6px">' +
           catchupHtml +
-        '</section>' +
-
-        '<section class="card">' +
-          '<div class="card-header"><h2 class="card-title">52-Week Progress Register</h2><span class="xs muted">Tap a week to open</span></div>' +
-          '<div class="register-grid">' + cells + '</div>' +
         '</section>';
       }
 
@@ -2485,30 +2452,8 @@
 
       function renderSettings() {
         var s = state.settings;
-        var linkModes = [
-          { id: 'smart', title: 'Smart Fit (Recommended)', desc: 'Opens a single combined page on Bible Gateway or ESV.org, and individual passage buttons on YouVersion, Logos, Blue Letter Bible, and STEP Bible.' },
-          { id: 'individual', title: 'Individual Passage Links', desc: 'Always shows a separate Read button next to each passage so you can split readings through the day.' },
-          { id: 'combined', title: 'One Combined Day Link', desc: 'Shows a single Read Full Day button (uses Bible Gateway automatically if your primary tool only supports single passages).' }
-        ];
-
-        var compLoaded = Boolean(getCompanion());
-        var swSupported = 'serviceWorker' in navigator;
 
         return '<section class="card">' +
-          '<h2 class="card-title mb-12">Appearance</h2>' +
-          '<div class="seg-tabs">' +
-            '<button class="seg-tab ' + (s.theme === 'auto' ? 'active' : '') + '" type="button" data-theme-set="auto">Auto</button>' +
-            '<button class="seg-tab ' + (s.theme === 'light' ? 'active' : '') + '" type="button" data-theme-set="light">Light</button>' +
-            '<button class="seg-tab ' + (s.theme === 'dark' ? 'active' : '') + '" type="button" data-theme-set="dark">Dark</button>' +
-          '</div>' +
-          '<div class="toggle-row">' +
-            '<div><div style="font-weight:600;font-size:14px">Launch Splash Screen</div><div class="xs muted">Shows on your first open each day and hard refreshes. Skips when returning from Bible apps.</div></div>' +
-            '<label class="switch"><input type="checkbox" id="splashToggle" ' + (s.showSplash ? 'checked' : '') + '><span class="slider"></span></label>' +
-          '</div>' +
-          '<div class="mt-8"><button class="btn btn-outline btn-sm" type="button" id="previewSplashBtn">Preview Splash Screen</button></div>' +
-        '</section>' +
-
-        '<section class="card">' +
           '<h2 class="card-title mb-12">Bible Reading Links</h2>' +
           '<div class="toggle-row mb-12">' +
             '<div><div style="font-weight:600;font-size:14px">Paper Bible Mode</div><div class="xs muted">Hides all online Bible links for distraction-free reading in a print Bible.</div></div>' +
@@ -2526,15 +2471,6 @@
             '<select id="transSelect">' +
               TRANSLATIONS.map(function (tr) { return '<option value="' + tr.code + '" ' + (s.translation === tr.code ? 'selected' : '') + '>' + esc(tr.name) + '</option>'; }).join('') +
             '</select>' +
-          '</div>' +
-          '<div class="xs muted mb-8">Link Style</div>' +
-          '<div class="option-grid">' +
-            linkModes.map(function (m) {
-              return '<button type="button" class="option-card ' + (s.linkMode === m.id ? 'active' : '') + '" data-link-mode="' + m.id + '">' +
-                '<div class="option-card-title">' + esc(m.title) + '</div>' +
-                '<div class="option-card-desc">' + esc(m.desc) + '</div>' +
-              '</button>';
-            }).join('') +
           '</div>' +
         '</section>' +
 
@@ -2554,18 +2490,29 @@
               '<button class="btn btn-tonal btn-sm" type="button" id="downloadIcsBtn">Export Calendar Reminder (.ics)</button>' +
             '</div>'
           ) : '') +
+          '<div class="mt-12">' +
+            '<div class="xs muted mb-8">Daily Reflection Style</div>' +
+            '<div class="seg-tabs">' +
+              '<button class="seg-tab ' + ((s.reflectionMode || 'path') === 'path' ? 'active' : '') + '" type="button" data-refl-mode="path">P.A.T.H.</button>' +
+              '<button class="seg-tab ' + (s.reflectionMode === 'quick' ? 'active' : '') + '" type="button" data-refl-mode="quick">Quick Note</button>' +
+            '</div>' +
+          '</div>' +
         '</section>' +
 
-        '<section class="card">' +
-          '<h2 class="card-title mb-8">Backup & Restore</h2>' +
-          '<p class="xs muted mb-12">All checkmarks, P.A.T.H. reflections, and settings are stored privately on your phone. Save a backup file to Google Drive, iCloud, or Downloads anytime.</p>' +
+        '<details class="panel-acc">' +
+          '<summary><span>Backup &amp; Restore</span><span class="xs muted">Export, import, reset</span></summary>' +
+          '<div class="panel-acc-body">' +
+          '<p class="xs muted mb-12">Sync covers most people. Use a backup file to move progress manually or keep an offline copy.</p>' +
           '<div class="row">' +
             '<button class="btn btn-primary btn-sm" type="button" id="shareBackupBtn">Share / Cloud Backup</button>' +
             '<button class="btn btn-outline btn-sm" type="button" id="downloadBackupBtn">Download .json</button>' +
             '<button class="btn btn-outline btn-sm" type="button" id="importBackupBtn">Restore Backup</button>' +
             '<input type="file" id="importFileInput" accept=".json,application/json" style="display:none">' +
           '</div>' +
-        '</section>' +
+          '<div class="mt-12"><button class="btn btn-danger btn-sm" type="button" id="resetDataBtn">Reset All Reading Progress</button></div>' +
+          '</div>' +
+        '</details>' +
+
 
         '<section class="card">' +
           '<h2 class="card-title mb-8">Account &amp; Sync</h2>' +
@@ -2613,27 +2560,12 @@
             '<div class="xs muted">Point a phone camera here to open and install the app.</div>' +
           '</div>' +
           (isStandaloneApp() ? '' :
-          '<p class="xs muted" style="margin:0;line-height:1.55">' +
+          '<details class="mt-8"><summary class="xs muted" style="cursor:pointer">Having trouble installing?</summary>' +
+          '<p class="xs muted mt-8" style="margin:0;line-height:1.55">' +
             '<strong>Android (Chrome):</strong> Tap <strong>Install App</strong> above, or use the three-dot menu → <strong>Add to Home screen</strong>.<br>' +
             '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong>, with <strong>Open as Web App</strong> enabled.' +
-          '</p>') +
-        '</section>' +
-
-        '<details class="panel-acc">' +
-          '<summary><span>Advanced Settings</span><span class="xs muted">PWA Status & Reset</span></summary>' +
-          '<div class="panel-acc-body">' +
-            '<div class="mb-12">' +
-              '<div style="font-weight:700;font-size:14px;margin-bottom:6px">Live App Diagnostics</div>' +
-              '<div class="xs muted" style="line-height:1.6">' +
-                '• Manifest Link: <strong>./manifest.json</strong> (Active)<br>' +
-                '• Service Worker API: <strong>' + (swSupported ? 'Supported' : 'Unavailable') + '</strong> <span id="swDiagStatus"></span><br>' +
-                '• Reader’s Companion Data: <strong>' + (compLoaded ? 'Loaded (260 OT, 147 Psalms, 260 NT)' : 'Not detected (check companion-data.js)') + '</strong><br>' +
-                '• Android APK Build: Paste your live GitHub Pages URL into <strong>pwabuilder.com</strong> to package the Android APK.' +
-              '</div>' +
-            '</div>' +
-            '<button class="btn btn-danger btn-sm" type="button" id="resetDataBtn">Reset All Reading Progress</button>' +
-          '</div>' +
-        '</details>';
+          '</p></details>') +
+        '</section>';
       }
 
       // Render Bottom Navigation
@@ -2810,11 +2742,17 @@
             if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
           });
         }
+        var toggleCompBtn = document.getElementById('toggleCompanionBtn');
+        if (toggleCompBtn) toggleCompBtn.addEventListener('click', function () {
+          ui.todayCompanionOpen = !ui.todayCompanionOpen;
+          render();
+        });
         var compFors = main.querySelectorAll('[data-companion-for]');
         for (var cf = 0; cf < compFors.length; cf++) {
           compFors[cf].addEventListener('click', function (e) {
             e.stopPropagation();
             ui.todayCompanionTab = this.getAttribute('data-companion-for');
+            ui.todayCompanionOpen = true;
             render();
             var card = document.getElementById('todayCompanionCard');
             if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
