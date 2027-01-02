@@ -2228,6 +2228,92 @@
 
       // Anonymous usage counting (GoatCounter). Counts visits/installs/shares
       // only — never progress, journal content, or identity.
+      var VAPID_PUBLIC_KEY = 'BJ0YunaJLOUj0mpLsHfqweH_RAVsP-3Mcm6qpAyTBJZCgLwwrmC-93_VSsMJ0jby_E1QWuzKMf7ySBStyvubc90';
+      var PUSH_FLAG_KEY = 'fiveDays_push_enabled';
+      function pushSupported() {
+        return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+      }
+      function pushEnabledLocally() {
+        try { return localStorage.getItem(PUSH_FLAG_KEY) === '1'; } catch (e) { return false; }
+      }
+      function urlBase64ToUint8Array(base64String) {
+        var padding = '='.repeat((4 - base64String.length % 4) % 4);
+        var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        var raw = atob(base64);
+        var out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function savePushSubscription(sub) {
+        var session = (typeof syncSession !== 'undefined' && syncSession && syncSession.user) ? syncSession : null;
+        var row = {
+          endpoint: sub.endpoint,
+          subscription: sub.toJSON(),
+          reminder_time: state.settings.reminderTime || '06:30',
+          timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Chicago'),
+          user_id: session ? session.user.id : null
+        };
+        return fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + (session ? session.access_token : SUPABASE_KEY),
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify(row)
+        }).then(function (r) { if (!r.ok) throw new Error('save failed'); });
+      }
+      function enablePushReminders() {
+        if (!pushSupported()) {
+          showToast(isIosDevice() && !isStandaloneApp()
+            ? 'Install the app first (Share → Add to Home Screen), then enable reminders.'
+            : 'Push notifications are not supported in this browser.');
+          return;
+        }
+        Notification.requestPermission().then(function (perm) {
+          if (perm !== 'granted') { showToast('Notifications were not allowed.'); return; }
+          return navigator.serviceWorker.ready.then(function (reg) {
+            return reg.pushManager.getSubscription().then(function (existing) {
+              return existing || reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+              });
+            });
+          }).then(function (sub) {
+            return savePushSubscription(sub).then(function () {
+              try { localStorage.setItem(PUSH_FLAG_KEY, '1'); } catch (e) {}
+              state.settings.reminderEnabled = true;
+              saveState();
+              gcEvent('push-enabled');
+              showToast('Daily reminder on — weekdays at ' + (state.settings.reminderTime || '06:30') + '.');
+              render();
+            });
+          });
+        }).catch(function () { showToast('Could not enable reminders. Try again.'); });
+      }
+      function disablePushReminders() {
+        var done = function () {
+          try { localStorage.removeItem(PUSH_FLAG_KEY); } catch (e) {}
+          state.settings.reminderEnabled = false;
+          saveState();
+          showToast('Daily reminder off.');
+          render();
+        };
+        if (!pushSupported()) { done(); return; }
+        navigator.serviceWorker.ready.then(function (reg) {
+          return reg.pushManager.getSubscription();
+        }).then(function (sub) {
+          if (!sub) { done(); return; }
+          var endpoint = sub.endpoint;
+          return sub.unsubscribe().then(function () {
+            return fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?endpoint=eq.' + encodeURIComponent(endpoint), {
+              method: 'DELETE',
+              headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+            }).catch(function () {});
+          }).then(done);
+        }).catch(done);
+      }
       function gcEvent(name) {
         try {
           if (window.goatcounter && window.goatcounter.count) {
@@ -2496,16 +2582,16 @@
             '<label class="xs muted" for="startDateInput">Plan Start Date (Week 1, Day 1)</label>' +
             '<input type="date" id="startDateInput" value="' + esc(s.startDate || '2027-01-04') + '">' +
           '</div>' +
-          '<div class="toggle-row">' +
-            '<div><div style="font-weight:600;font-size:14px">Daily Reminder</div><div class="xs muted">Optional weekday calendar reminder (.ics) you can import into Google or Apple Calendar.</div></div>' +
-            '<label class="switch"><input type="checkbox" id="reminderToggle" ' + (s.reminderEnabled ? 'checked' : '') + '><span class="slider"></span></label>' +
+          '<div style="font-weight:600;font-size:14px">Daily Reminder</div>' +
+          '<p class="xs muted" style="margin:4px 0 10px">A weekday notification at your chosen time. Works when the app is installed; signed-in readers who already finished today’s reading are skipped.</p>' +
+          '<div class="row">' +
+            '<div style="flex:1"><input type="time" id="reminderTimeInput" value="' + esc(s.reminderTime || '06:30') + '" aria-label="Reminder time"></div>' +
+            (pushEnabledLocally()
+              ? '<button class="btn btn-outline btn-sm" type="button" id="disablePushBtn">Turn Off Reminder</button>'
+              : '<button class="btn btn-primary btn-sm" type="button" id="enablePushBtn">Enable Daily Reminder</button>') +
           '</div>' +
-          (s.reminderEnabled ? (
-            '<div class="row mt-12">' +
-              '<div style="flex:1"><input type="time" id="reminderTimeInput" value="' + esc(s.reminderTime || '06:30') + '"></div>' +
-              '<button class="btn btn-tonal btn-sm" type="button" id="downloadIcsBtn">Export Calendar Reminder (.ics)</button>' +
-            '</div>'
-          ) : '') +
+          (pushEnabledLocally() ? '<p class="xs muted" style="margin:8px 0 0">Reminder is on for this device. Changing the time updates it.</p>' : '') +
+          '<div class="mt-12"><button class="btn btn-ghost btn-sm" type="button" id="downloadIcsBtn">Prefer your calendar? Export .ics instead</button></div>' +
           '<div class="mt-12">' +
             '<div class="xs muted mb-8">Daily Reflection Style</div>' +
             '<div class="seg-tabs">' +
@@ -2951,16 +3037,21 @@
             showToast('Start date updated');
           }
         });
-        var remTog = document.getElementById('reminderToggle');
-        if (remTog) remTog.addEventListener('change', function () {
-          state.settings.reminderEnabled = this.checked;
-          saveState();
-          render();
-        });
+        var enablePushBtn = document.getElementById('enablePushBtn');
+        if (enablePushBtn) enablePushBtn.addEventListener('click', enablePushReminders);
+        var disablePushBtn = document.getElementById('disablePushBtn');
+        if (disablePushBtn) disablePushBtn.addEventListener('click', disablePushReminders);
         var remTime = document.getElementById('reminderTimeInput');
         if (remTime) remTime.addEventListener('change', function () {
           state.settings.reminderTime = this.value;
           saveState();
+          if (pushEnabledLocally() && pushSupported()) {
+            navigator.serviceWorker.ready.then(function (reg) {
+              return reg.pushManager.getSubscription();
+            }).then(function (sub) {
+              if (sub) return savePushSubscription(sub);
+            }).then(function () { showToast('Reminder time updated.'); }).catch(function () {});
+          }
         });
         var icsBtn = document.getElementById('downloadIcsBtn');
         if (icsBtn) icsBtn.addEventListener('click', function () {
