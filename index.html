@@ -2247,19 +2247,18 @@
       function savePushSubscription(sub) {
         var session = (typeof syncSession !== 'undefined' && syncSession && syncSession.user) ? syncSession : null;
         var row = {
-          endpoint: sub.endpoint,
-          subscription: sub.toJSON(),
-          reminder_time: state.settings.reminderTime || '06:30',
-          timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Chicago'),
-          user_id: session ? session.user.id : null
+          p_endpoint: sub.endpoint,
+          p_subscription: sub.toJSON(),
+          p_reminder_time: state.settings.reminderTime || '06:30',
+          p_timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Chicago'),
+          p_user_id: session ? session.user.id : null
         };
-        return fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+        return fetch(SUPABASE_URL + '/rest/v1/rpc/upsert_push_subscription', {
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
             'Authorization': 'Bearer ' + (session ? session.access_token : SUPABASE_KEY),
-            'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates'
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify(row)
         }).then(function (r) { if (!r.ok) throw new Error('save failed'); });
@@ -2307,9 +2306,10 @@
           if (!sub) { done(); return; }
           var endpoint = sub.endpoint;
           return sub.unsubscribe().then(function () {
-            return fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?endpoint=eq.' + encodeURIComponent(endpoint), {
-              method: 'DELETE',
-              headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+            return fetch(SUPABASE_URL + '/rest/v1/rpc/delete_push_subscription', {
+              method: 'POST',
+              headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ p_endpoint: endpoint })
             }).catch(function () {});
           }).then(done);
         }).catch(done);

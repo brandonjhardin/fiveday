@@ -1,4 +1,4 @@
-const CACHE_NAME = 'five-days-v10';
+const CACHE_NAME = 'five-days-v11';
 const ASSETS = [
   './',
   './index.html',
