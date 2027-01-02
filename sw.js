@@ -1,4 +1,4 @@
-const CACHE_NAME = 'five-days-v9';
+const CACHE_NAME = 'five-days-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -65,4 +65,31 @@ self.addEventListener('fetch', (event) => {
       })
     );
   }
+});
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
+  const title = data.title || 'Five Day Reading Plan';
+  const options = {
+    body: data.body || "Time for today's reading.",
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: 'daily-reminder',
+    data: { url: data.url || './' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || './';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) return client.focus();
+      }
+      return self.clients.openWindow(url);
+    })
+  );
 });
